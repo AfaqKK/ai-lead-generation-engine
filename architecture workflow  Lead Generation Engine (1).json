@@ -1,0 +1,2314 @@
+{
+  "name": "architecture workflow  Lead Generation Engine",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        16
+      ],
+      "id": "3f05523c-6df6-439d-b31f-5765b0edd281",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -16,
+        192
+      ],
+      "id": "cf43f3fb-7a51-461d-b489-e824a6f918a0",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "path": "7b464f80-b842-45ac-b9ff-ab36cb298126",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -16,
+        384
+      ],
+      "id": "e04481cc-c6e1-412f-9fe3-af61877f1766",
+      "name": "Webhook",
+      "webhookId": "7b464f80-b842-45ac-b9ff-ab36cb298126"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ffbe5e25-9a37-420f-93b1-ca6a4c684fb3",
+              "name": "company_name",
+              "value": "Nexora AI",
+              "type": "string"
+            },
+            {
+              "id": "c5daf19f-4e68-4bb9-8e06-33863946b99a",
+              "name": "company_website",
+              "value": "https://nixora.lovable.app",
+              "type": "string"
+            },
+            {
+              "id": "37f6e01f-68e6-4d7c-a92e-11793b97d8c4",
+              "name": "owner_name",
+              "value": "Afaq Khan",
+              "type": "string"
+            },
+            {
+              "id": "fa029ead-b836-4ee1-9486-14dc789ef191",
+              "name": "environment",
+              "value": "development",
+              "type": "string"
+            },
+            {
+              "id": "fcd3f608-f033-4650-82f3-02dbe6e1b87f",
+              "name": "timezone",
+              "value": "Asia/Dubai",
+              "type": "string"
+            },
+            {
+              "id": "7d1ae35e-23ab-47a0-9461-e5c8110504ec",
+              "name": "country",
+              "value": "United Arab Emirates",
+              "type": "string"
+            },
+            {
+              "id": "a7f37678-a99b-4225-9395-07a54754f157",
+              "name": "currency",
+              "value": "AED",
+              "type": "string"
+            },
+            {
+              "id": "41408777-5abf-4683-8e05-4e4656f6bf42",
+              "name": "crm_provider",
+              "value": "Google Sheets",
+              "type": "string"
+            },
+            {
+              "id": "ffdcc124-5eaa-4b6e-a954-7dc8963bed41",
+              "name": "approval_required",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "01409524-6c27-4747-bde9-e7b1d540a3c5",
+              "name": "daily_lead_limit",
+              "value": 10,
+              "type": "number"
+            },
+            {
+              "id": "78325d6b-223c-458a-9c0c-41c4085318ff",
+              "name": "daily_email_limit",
+              "value": 10,
+              "type": "number"
+            },
+            {
+              "id": "fa727de4-53b2-43d6-90b5-c6c4495afda1",
+              "name": "daily_whatsapp_limit",
+              "value": 10,
+              "type": "number"
+            },
+            {
+              "id": "cc72be4c-368c-4780-8cd9-115ebd6d21fa",
+              "name": "working_hours_start",
+              "value": "09:00",
+              "type": "string"
+            },
+            {
+              "id": "8276619d-651a-475c-84f0-f251e707675d",
+              "name": "working_hours_end",
+              "value": "18:00",
+              "type": "string"
+            },
+            {
+              "id": "14834f96-fb26-4b16-85bf-5cfcb491f2a1",
+              "name": "ai_provider",
+              "value": "Groq",
+              "type": "string"
+            },
+            {
+              "id": "138986c9-cc25-49e0-94e7-e0ac29bd339b",
+              "name": "ai_model",
+              "value": "llama-3.3-70b-versatile",
+              "type": "string"
+            },
+            {
+              "id": "040d9ecd-1264-41f2-b0b6-9e0af0dd714e",
+              "name": "google_places_enabled",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "d2872aa6-22e9-4f22-9c20-f596deddd666",
+              "name": "whatsapp_enabled",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "3890064a-f575-4f7c-ab47-4322a7069cfe",
+              "name": "email_enabled",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "60c9bffa-8194-4154-ac2e-073998a029e3",
+              "name": "slack_enabled",
+              "value": false,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        336,
+        192
+      ],
+      "id": "e9e08ea9-eaa8-4a7b-b3b0-a9d23715f530",
+      "name": "Company Configuration"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4674a37b-ab72-449e-97d9-bd9a5ad54fa3",
+              "name": "founder_name",
+              "value": "Afaq Khan",
+              "type": "string"
+            },
+            {
+              "id": "0dcac338-17ed-4781-93d1-be318c0589de",
+              "name": "founder_status",
+              "value": "available",
+              "type": "string"
+            },
+            {
+              "id": "a0cf6d90-4e21-466b-8d8c-09449f464ba0",
+              "name": "meeting_owner",
+              "value": "founder",
+              "type": "string"
+            },
+            {
+              "id": "1ecf2d61-015b-411c-8cce-45828b4fb546",
+              "name": "primary_manager",
+              "value": "Rehan Amin",
+              "type": "string"
+            },
+            {
+              "id": "e4061629-9fdb-4e81-80ee-fe30fe70ee9d",
+              "name": "secondary_manager",
+              "value": "TBD",
+              "type": "string"
+            },
+            {
+              "id": "c894fada-a3c8-42a9-80b6-2f82a33b316f",
+              "name": "auto_assign_manager",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "5a2dbf4f-5c88-4523-9895-345e2957cc8d",
+              "name": "working_status",
+              "value": "available",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        752,
+        192
+      ],
+      "id": "c1d37e0a-544c-459e-aac3-c9149c541bbb",
+      "name": "Founder Status"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f9b10573-0ce1-419f-a1cd-f0284a07790a",
+              "name": "environment_mode",
+              "value": "={{ $json.environment }}",
+              "type": "string"
+            },
+            {
+              "id": "895dcb99-cc16-4d79-a1f6-8d4c34ef056c",
+              "name": "test_mode",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "2fe57bd3-5603-456c-9910-c731393b65c2",
+              "name": "live_outreach_enabled",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "bd67b73b-2ff0-49ba-80ba-13d130df5194",
+              "name": "mock_data_enabled",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "636a30fa-8445-4499-b9cf-758f03d1ee99",
+              "name": "logging_enabled",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "e8b64406-9c4b-414b-8b68-6ecc8d2d39bc",
+              "name": "error_notifications_enabled",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "1654e0ce-a3bc-47bc-b343-e5a6c413eccc",
+              "name": "max_records_per_run",
+              "value": 10,
+              "type": "number"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        960,
+        192
+      ],
+      "id": "bea4d190-2afc-4fc4-8c0b-da8388d068cd",
+      "name": "Environment Loader"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f51decb9-0218-41e5-bc26-981a6a96b9ec",
+              "name": "workflow",
+              "value": "lead_generation",
+              "type": "string"
+            },
+            {
+              "id": "3323f676-ef9d-43b8-a795-0a1250e1089b",
+              "name": "workflow_version",
+              "value": "v1",
+              "type": "string"
+            },
+            {
+              "id": "16714e4b-4f1f-4030-9a1f-dc69675bbd1f",
+              "name": "execution_source",
+              "value": "manual",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1152,
+        192
+      ],
+      "id": "120ebbc3-9227-49d6-b9f0-827de5a9ea7c",
+      "name": "Workflow Selector"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "bf804ab3-e2f6-4396-be8f-c82f3ce995a1",
+              "leftValue": "={{ $json.test_mode }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1360,
+        192
+      ],
+      "id": "4373400c-54f2-4c95-9be8-3670ebc168f8",
+      "name": "Permission Checker"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.workflow }}",
+                    "rightValue": "lead_generation",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "ca1f878a-2d75-4031-8929-2c1d1ddbae02"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Lead Generation"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "13b0e16e-372e-4db7-b98e-a7bef5a3a15b",
+                    "leftValue": "={{ $json.workflow }}",
+                    "rightValue": "outreach",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Outreach"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "afca5c6c-cfaf-405d-b4e1-5fd94a59e90e",
+                    "leftValue": "={{ $json.workflow }}",
+                    "rightValue": "reply_intelligence",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Reply Intelligence"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "02d23513-7663-4f84-9876-9917f3a028d1",
+                    "leftValue": "={{ $json.workflow }}",
+                    "rightValue": "meeting_management",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Meeting Management"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "436c31da-cae0-41b5-8a12-9fbf361add2a",
+                    "leftValue": "={{ $json.workflow }}",
+                    "rightValue": "project_delivery",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Project Delivery"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "bf676560-f556-4065-94db-e2c8a51b1967",
+                    "leftValue": "={{ $json.workflow }}",
+                    "rightValue": "support",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Support"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "5ca83557-89de-4f4d-a081-e581f6f74cb3",
+                    "leftValue": "={{ $json.workflow }}",
+                    "rightValue": "content",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Content"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "c75319bb-8bfa-4e25-b430-87bc2be79029",
+                    "leftValue": "={{ $json.workflow }}",
+                    "rightValue": "crm",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "CRM"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "697aa749-19a8-47d7-89d6-748bcd4000ee",
+                    "leftValue": "={{ $json.workflow }}",
+                    "rightValue": "analytics",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Analytics"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "52dc346f-609a-4509-9bc1-27e9657e2a64",
+                    "leftValue": "={{ $json.workflow }}",
+                    "rightValue": "monitoring",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Monitoring"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        1632,
+        -240
+      ],
+      "id": "2e5e7140-bac2-4862-aa42-a084d6004301",
+      "name": "Workflow Router"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2396187a-b842-46e1-8980-46f34bf729a7",
+              "name": "execution_status",
+              "value": "blocked",
+              "type": "string"
+            },
+            {
+              "id": "405bc44b-2bb2-40d9-9fa3-b7f21f5b81a8",
+              "name": "execution_result",
+              "value": "permission_denied",
+              "type": "string"
+            },
+            {
+              "id": "20f39439-ccb5-4157-b609-20af2f41eb28",
+              "name": "blocked_by",
+              "value": "Permission Checker",
+              "type": "string"
+            },
+            {
+              "id": "f7015053-b65a-4920-bccd-606dc4ab6ac5",
+              "name": "blocked_reason",
+              "value": "Permission check failed",
+              "type": "string"
+            },
+            {
+              "id": "08a72bf4-7e4c-4694-baec-c9c482037970",
+              "name": "blocked_at",
+              "value": "={{ $now }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1616,
+        416
+      ],
+      "id": "9491dfb5-9ee2-48c0-936f-bc0870130fcf",
+      "name": "Blocked Execution"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7cf6778f-74b1-42cf-8765-b731a430687b",
+              "name": "log_type",
+              "value": "execution",
+              "type": "string"
+            },
+            {
+              "id": "755416f5-fffb-47dd-abc9-acf1d9174370",
+              "name": "log_status",
+              "value": "blocked",
+              "type": "string"
+            },
+            {
+              "id": "5dab953d-9fcf-4a48-a275-281cd0e5ff6c",
+              "name": "log_source",
+              "value": "Permission Checker",
+              "type": "string"
+            },
+            {
+              "id": "3e7b0f46-8fd0-4dbb-a086-4cf357c2151e",
+              "name": "log_timestamp",
+              "value": "={{ $now }}",
+              "type": "string"
+            },
+            {
+              "id": "e75d2c9d-50ba-410f-9b81-183d517da4f0",
+              "name": "log_environment",
+              "value": "={{ $json.environment }}",
+              "type": "string"
+            },
+            {
+              "id": "4e80a210-4a5d-446a-a442-d0bb936e5b7c",
+              "name": "log_workflow",
+              "value": "={{ $json.workflow }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1792,
+        416
+      ],
+      "id": "9f445744-8831-4960-8a38-a804449718e4",
+      "name": "Execution Logger"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4033aeae-8bf6-450a-aa57-22cb2a5b6351",
+              "name": "campaign_type",
+              "value": "lead_generation",
+              "type": "string"
+            },
+            {
+              "id": "41ac2273-8cd7-4827-a88a-82cda358cd45",
+              "name": "lead_source",
+              "value": "Google Places",
+              "type": "string"
+            },
+            {
+              "id": "00be2770-1d73-4b39-bb68-50334f7a634a",
+              "name": "max_daily_leads",
+              "value": 10,
+              "type": "number"
+            },
+            {
+              "id": "a4ddfdbd-80f6-46b7-b760-d2e6553162e4",
+              "name": "campaign_status",
+              "value": "active",
+              "type": "string"
+            },
+            {
+              "id": "408f6a17-96ee-442b-ac1b-f540edcc285e",
+              "name": "priority",
+              "value": "high",
+              "type": "string"
+            },
+            {
+              "id": "c75538a0-f2c5-41e1-8339-c8b2f41cb037",
+              "name": "created_by",
+              "value": "AI Lead Engine",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1920,
+        -464
+      ],
+      "id": "1ee84058-f714-4462-b0d8-744f2f137cd1",
+      "name": "Campaign Planner"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\nconst industries = {\n  Monday: {\n    key: \"real_estate\",\n    name: \"Real Estate Agencies\",\n  },\n\n  Tuesday: {\n    key: \"property_management\",\n    name: \"Property Management\",\n  },\n\n  Wednesday: {\n    key: \"real_estate_brokers\",\n    name: \"Real Estate Brokers\",\n  },\n\n  Thursday: {\n    key: \"travel_agencies\",\n    name: \"Travel Agencies\",\n  },\n\n  Friday: {\n    key: \"dental_clinics\",\n    name: \"Dental Clinics\",\n  },\n\n  Saturday: {\n    key: \"digital_marketing_agencies\",\n    name: \"Digital Marketing Agencies\",\n  },\n\n  Sunday: {\n    key: \"salons\",\n    name: \"Salons & Beauty\",\n  },\n};\n\n// Dubai day\nconst today = new Date().toLocaleDateString(\"en-US\", {\n  timeZone: \"Asia/Dubai\",\n  weekday: \"long\",\n});\n\nconst selectedIndustry = industries[today];\n\nfor (const item of items) {\n  item.json.rotation_day = today;\n  item.json.target_industry = selectedIndustry.name;\n  item.json.industry_key = selectedIndustry.key;\n  item.json.target_market = \"UAE\";\n  item.json.target_country = \"United Arab Emirates\";\n  item.json.target_country_code = \"AE\";\n  item.json.target_city = \"Dubai\";\n  item.json.region_code = \"AE\";\n  item.json.timezone = \"Asia/Dubai\";\n}\n\nreturn items;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2128,
+        -464
+      ],
+      "id": "65281a86-7d5b-412a-98a7-d169812baa1e",
+      "name": "Industry Rotation"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\nconst areasByIndustry = {\n\n  real_estate: [\n    { key: \"business_bay\", name: \"Business Bay\", city: \"Dubai\" },\n    { key: \"jlt\", name: \"JLT\", city: \"Dubai\" },\n    { key: \"dubai_marina\", name: \"Dubai Marina\", city: \"Dubai\" },\n    { key: \"downtown_dubai\", name: \"Downtown Dubai\", city: \"Dubai\" },\n    { key: \"dubai_hills\", name: \"Dubai Hills Estate\", city: \"Dubai\" }\n  ],\n\n  property_management: [\n    { key: \"business_bay\", name: \"Business Bay\", city: \"Dubai\" },\n    { key: \"jlt\", name: \"JLT\", city: \"Dubai\" },\n    { key: \"dubai_marina\", name: \"Dubai Marina\", city: \"Dubai\" },\n    { key: \"downtown_dubai\", name: \"Downtown Dubai\", city: \"Dubai\" },\n    { key: \"dubai_hills\", name: \"Dubai Hills Estate\", city: \"Dubai\" }\n  ],\n\n  real_estate_brokers: [\n    { key: \"business_bay\", name: \"Business Bay\", city: \"Dubai\" },\n    { key: \"jlt\", name: \"JLT\", city: \"Dubai\" },\n    { key: \"dubai_marina\", name: \"Dubai Marina\", city: \"Dubai\" },\n    { key: \"downtown_dubai\", name: \"Downtown Dubai\", city: \"Dubai\" },\n    { key: \"dubai_hills\", name: \"Dubai Hills Estate\", city: \"Dubai\" }\n  ],\n\n  travel_agencies: [\n    { key: \"dubai_marina\", name: \"Dubai Marina\", city: \"Dubai\" },\n    { key: \"downtown_dubai\", name: \"Downtown Dubai\", city: \"Dubai\" },\n    { key: \"deira\", name: \"Deira\", city: \"Dubai\" },\n    { key: \"bur_dubai\", name: \"Bur Dubai\", city: \"Dubai\" }\n  ],\n\n  dental_clinics: [\n    { key: \"dubai_healthcare_city\", name: \"Dubai Healthcare City\", city: \"Dubai\" },\n    { key: \"jumeirah\", name: \"Jumeirah\", city: \"Dubai\" },\n    { key: \"business_bay\", name: \"Business Bay\", city: \"Dubai\" },\n    { key: \"dubai_marina\", name: \"Dubai Marina\", city: \"Dubai\" },\n    { key: \"al_barsha\", name: \"Al Barsha\", city: \"Dubai\" }\n  ],\n\n  digital_marketing_agencies: [\n    { key: \"business_bay\", name: \"Business Bay\", city: \"Dubai\" },\n    { key: \"dubai_media_city\", name: \"Dubai Media City\", city: \"Dubai\" },\n    { key: \"dubai_internet_city\", name: \"Dubai Internet City\", city: \"Dubai\" },\n    { key: \"barsha_heights\", name: \"Barsha Heights (TECOM)\", city: \"Dubai\" },\n    { key: \"jlt\", name: \"JLT\", city: \"Dubai\" }\n  ],\n\n  salons: [\n    { key: \"jumeirah\", name: \"Jumeirah\", city: \"Dubai\" },\n    { key: \"dubai_marina\", name: \"Dubai Marina\", city: \"Dubai\" },\n    { key: \"downtown_dubai\", name: \"Downtown Dubai\", city: \"Dubai\" },\n    { key: \"jlt\", name: \"JLT\", city: \"Dubai\" },\n    { key: \"al_barsha\", name: \"Al Barsha\", city: \"Dubai\" }\n  ],\n\n  // Future industries\n  it_software: [\n    { key: \"dubai_internet_city\", name: \"Dubai Internet City\", city: \"Dubai\" },\n    { key: \"dubai_silicon_oasis\", name: \"Dubai Silicon Oasis\", city: \"Dubai\" },\n    { key: \"business_bay\", name: \"Business Bay\", city: \"Dubai\" }\n  ],\n\n  restaurants: [\n    { key: \"dubai_marina\", name: \"Dubai Marina\", city: \"Dubai\" },\n    { key: \"downtown_dubai\", name: \"Downtown Dubai\", city: \"Dubai\" },\n    { key: \"deira\", name: \"Deira\", city: \"Dubai\" },\n    { key: \"bur_dubai\", name: \"Bur Dubai\", city: \"Dubai\" }\n  ]\n};\n\n\n// Dubai timezone\nconst dubaiDate = new Date().toLocaleDateString(\"en-CA\", {\n  timeZone: \"Asia/Dubai\",\n});\n\n// Stable weekly rotation\nconst currentDate = new Date(`${dubaiDate}T00:00:00+04:00`);\n\nconst weekIndex = Math.floor(\n  currentDate.getTime() / (7 * 24 * 60 * 60 * 1000)\n);\n\n\nfor (const item of items) {\n\n  const industryKey = item.json.industry_key;\n\n  const availableAreas = areasByIndustry[industryKey] || [\n    { key: \"business_bay\", name: \"Business Bay\", city: \"Dubai\" }\n  ];\n\n  const rotationIndex = weekIndex % availableAreas.length;\n\n  const selectedArea = availableAreas[rotationIndex];\n\n  item.json.target_market = \"UAE\";\n  item.json.target_country = \"United Arab Emirates\";\n  item.json.target_country_code = \"AE\";\n\n  item.json.target_area = selectedArea.name;\n  item.json.area_key = selectedArea.key;\n  item.json.target_city = selectedArea.city;\n\n  item.json.area_rotation_index = rotationIndex;\n  item.json.area_rotation_date = dubaiDate;\n\n  item.json.region_code = \"AE\";\n  item.json.timezone = \"Asia/Dubai\";\n\n  // Google Places API search query\n  item.json.places_search_query =\n    `${item.json.target_industry} in ${selectedArea.name}, Dubai`;\n\n}\n\nreturn items;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2336,
+        -464
+      ],
+      "id": "cb4fe2bf-879f-406b-9747-a576afd4758f",
+      "name": "Area Rotation"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://places.googleapis.com/v1/places:searchText",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Goog-Api-Key",
+              "value": "AIzaSyCkGqmNmxOUZo3hTvOaJJpgKvGQQj18_5M"
+            },
+            {
+              "name": "X-Goog-FieldMask",
+              "value": "places.id,places.displayName,places.formattedAddress,places.websiteUri,places.nationalPhoneNumber,places.rating,places.userRatingCount,places.types,places.googleMapsUri,places.location"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"textQuery\": \"{{ $json.places_search_query }}\",\n  \"maxResultCount\": 20,\n  \"languageCode\": \"en\",\n  \"regionCode\": \"AE\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        2544,
+        -464
+      ],
+      "id": "840fafbb-777b-4057-9dc8-a83a96283b42",
+      "name": "Google Places API"
+    },
+    {
+      "parameters": {
+        "jsCode": "const inputItems = $input.all();\nconst discoveredBusinesses = [];\n\nfor (const item of inputItems) {\n  const places = item.json.places || [];\n\n  for (const place of places) {\n    discoveredBusinesses.push({\n      json: {\n        business_name: place.displayName?.text || \"\",\n        place_id: place.id || \"\",\n        formatted_address: place.formattedAddress || \"\",\n        phone_number: place.nationalPhoneNumber || \"\",\n        website_url: place.websiteUri || \"\",\n        google_maps_url: place.googleMapsUri || \"\",\n        rating: place.rating ?? null,\n        review_count: place.userRatingCount ?? 0,\n        business_types: place.types || [],\n        latitude: place.location?.latitude ?? null,\n        longitude: place.location?.longitude ?? null,\n\n        target_industry:\n          item.json.target_industry ||\n          $(\"Area Rotation\").first().json.target_industry ||\n          \"\",\n\n        target_area:\n          item.json.target_area ||\n          $(\"Area Rotation\").first().json.target_area ||\n          \"\",\n\n        target_city:\n          item.json.target_city ||\n          $(\"Area Rotation\").first().json.target_city ||\n          \"Dubai\",\n\n        source: \"Google Places API\",\n        discovery_status: \"discovered\",\n        discovered_at: new Date().toISOString(),\n      },\n    });\n  }\n}\n\nreturn discoveredBusinesses;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2752,
+        -464
+      ],
+      "id": "981820a4-502e-48a4-bebf-0585edeecdd2",
+      "name": "Business Discovery"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.normalized_website_url }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        3632,
+        -736
+      ],
+      "id": "b524b95e-a2ff-4a8e-8e36-bd27419d5804",
+      "name": "Website Research",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "b8e80fc9-8249-40a9-85d8-fbbe6b385219",
+              "leftValue": "={{ $json.website_url }}",
+              "rightValue": "Website Research",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2960,
+        -464
+      ],
+      "id": "0008f1c8-5887-401b-be9a-4cbaa05648bf",
+      "name": "Website Available"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "405cf0f5-620d-46a3-8316-24e553a8e0ab",
+              "name": "website_status",
+              "value": "no_website",
+              "type": "string"
+            },
+            {
+              "id": "a8bb75f1-65e1-40e6-8ab7-0aa7f6dcee6a",
+              "name": "website_available",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "e6c23e5b-dbf0-43d7-9ce5-5753bdbdadb5",
+              "name": "opportunity_type",
+              "value": "Website Development",
+              "type": "string"
+            },
+            {
+              "id": "6f4cdfd7-ab89-40d6-be49-18b199cb8dc9",
+              "name": "opportunity_priority",
+              "value": "high",
+              "type": "string"
+            },
+            {
+              "id": "f9f1855d-84e7-4459-b549-df78a942d78a",
+              "name": "research_status",
+              "value": "skipped",
+              "type": "string"
+            },
+            {
+              "id": "cb68852b-9b84-4781-a904-4eb409cf2706",
+              "name": "research_reason",
+              "value": "No website URL found in Google Places",
+              "type": "string"
+            },
+            {
+              "id": "dd639ea9-0611-498b-8c1d-3561b1bf240c",
+              "name": "recommended_offer",
+              "value": "Website, Landing Page, WhatsApp AI Agent, Booking System",
+              "type": "string"
+            },
+            {
+              "id": "39544f3e-db5f-4ea8-ae98-c2972792b6f5",
+              "name": "processed_at",
+              "value": "={{ $now }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3200,
+        -368
+      ],
+      "id": "60cdaf9d-ea0f-4b47-89fc-10a79959f1b0",
+      "name": "No Website Opportunity"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\n// Get current item\nconst item = $input.item.json;\n\n// ------------------------------\n// Basic business data\n// ------------------------------\nconst websiteAvailable = Boolean(item.website_available);\nconst websiteAccessible = Boolean(item.website_accessible);\nconst websiteSecure = Boolean(item.website_secure);\n\nconst rating = Number(item.rating || 0);\nconst reviewCount = Number(item.review_count || 0);\n\nconst missingFeatures = Array.isArray(item.missing_features)\n  ? item.missing_features\n  : [];\n\nconst detectedFeatures = Array.isArray(item.detected_features)\n  ? item.detected_features\n  : [];\n\n// ------------------------------\n// Opportunity score\n// ------------------------------\nlet opportunityScore = 20;\n\n// Website-related scoring\nif (!websiteAvailable) {\n  opportunityScore += 45;\n} else {\n  if (!websiteAccessible) opportunityScore += 20;\n  if (!websiteSecure) opportunityScore += 10;\n}\n\n// Missing digital features\nconst featureWeights = {\n  email: 8,\n  whatsapp: 18,\n  contact_form: 12,\n  booking_system: 18,\n  chatbot: 15,\n  social_links: 7,\n  phone_on_website: 5,\n  google_maps: 4,\n  mobile_responsive: 15\n};\n\nfor (const feature of missingFeatures) {\n  opportunityScore += featureWeights[feature] || 3;\n}\n\n// Reviews opportunity\nif (reviewCount < 10) {\n  opportunityScore += 15;\n} else if (reviewCount < 30) {\n  opportunityScore += 10;\n} else if (reviewCount < 75) {\n  opportunityScore += 5;\n}\n\n// Strong rating means the business is established and more likely to buy\nif (rating >= 4.5) {\n  opportunityScore += 5;\n} else if (rating > 0 && rating < 4) {\n  opportunityScore += 8;\n}\n\n// Cap score at 100\nopportunityScore = Math.min(opportunityScore, 100);\n\n// ------------------------------\n// Priority and lead status\n// ------------------------------\nlet priority = \"Low\";\nlet opportunityStatus = \"Cold Lead\";\n\nif (opportunityScore >= 75) {\n  priority = \"High\";\n  opportunityStatus = \"Hot Lead\";\n} else if (opportunityScore >= 50) {\n  priority = \"Medium\";\n  opportunityStatus = \"Warm Lead\";\n}\n\n// ------------------------------\n// Recommended services\n// ------------------------------\nconst recommendedServices = [];\n\nif (!websiteAvailable) {\n  recommendedServices.push(\"Professional Business Website\");\n} else {\n  if (!websiteAccessible) {\n    recommendedServices.push(\"Website Technical Fix\");\n  }\n\n  if (!websiteSecure) {\n    recommendedServices.push(\"Website Security & HTTPS Setup\");\n  }\n\n  if (missingFeatures.includes(\"whatsapp\")) {\n    recommendedServices.push(\"AI WhatsApp Agent\");\n  }\n\n  if (missingFeatures.includes(\"booking_system\")) {\n    recommendedServices.push(\"AI Appointment Booking System\");\n  }\n\n  if (missingFeatures.includes(\"chatbot\")) {\n    recommendedServices.push(\"AI Customer Support Chatbot\");\n  }\n\n  if (missingFeatures.includes(\"contact_form\")) {\n    recommendedServices.push(\"Lead Capture System\");\n  }\n\n  if (missingFeatures.includes(\"mobile_responsive\")) {\n    recommendedServices.push(\"Mobile Website Optimization\");\n  }\n\n  if (missingFeatures.includes(\"social_links\")) {\n    recommendedServices.push(\"Social Media Integration\");\n  }\n\n  if (missingFeatures.includes(\"google_maps\")) {\n    recommendedServices.push(\"Google Maps Integration\");\n  }\n}\n\nif (reviewCount < 30) {\n  recommendedServices.push(\"Review & Reputation Automation\");\n}\n\nif (recommendedServices.length === 0) {\n  recommendedServices.push(\"Website Conversion Optimization\");\n}\n\n// ------------------------------\n// Primary service\n// ------------------------------\nconst primaryService = recommendedServices[0];\n\n// ------------------------------\n// Opportunity reason\n// ------------------------------\nlet opportunityReason = \"\";\n\nif (!websiteAvailable) {\n  opportunityReason =\n    \"The business does not have a website, creating a strong opportunity for website development and digital lead generation.\";\n} else if (missingFeatures.length > 0) {\n  opportunityReason =\n    `The website is active, but ${missingFeatures.length} important digital feature(s) are missing: ${missingFeatures.join(\", \")}.`;\n} else if (reviewCount < 30) {\n  opportunityReason =\n    \"The website has strong digital features, but the business has a low number of Google reviews, creating a reputation automation opportunity.\";\n} else {\n  opportunityReason =\n    \"The business has a strong digital presence, but conversion optimization and AI automation may still improve lead handling.\";\n}\n\n// ------------------------------\n// Final output\n// ------------------------------\nreturn {\n  json: {\n    ...item,\n\n    opportunity_score: opportunityScore,\n    priority,\n    opportunity_status: opportunityStatus,\n\n    primary_recommended_service: primaryService,\n    recommended_services: recommendedServices,\n\n    opportunity_reason: opportunityReason,\n\n    detected_feature_count: detectedFeatures.length,\n    missing_feature_count: missingFeatures.length,\n\n    opportunity_detection_status: \"completed\",\n    opportunity_detection_version: \"2.0\",\n    opportunity_analyzed_at: new Date().toISOString()\n  }\n};\n\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3600,
+        -368
+      ],
+      "id": "bf9770ab-ed3e-4c61-ada1-81b264e76c18",
+      "name": "Opportunity Detection"
+    },
+    {
+      "parameters": {
+        "jsCode": "// =====================================================\n// Nexora AI Business OS\n// Website Feature Detection\n// Multi-item safe version\n// 17 input leads → 17 output leads\n// =====================================================\n\nconst inputs = $input.all();\nconst businesses = $('Business Discovery').all();\n\nreturn inputs.map((item, index) => {\n\n  const response = item.json || {};\n\n  // Recover matching business information\n  const business =\n    businesses[index]?.json ||\n    response;\n\n  // -----------------------------------------------------\n  // Locate website HTML\n  // -----------------------------------------------------\n\n  const possibleHtmlValues = [\n    response.body,\n    response.data,\n    response.html,\n    response.response,\n    response.content,\n  ];\n\n  let html = possibleHtmlValues.find(\n    value =>\n      typeof value === 'string' &&\n      value.trim().length > 0\n  );\n\n  if (!html && typeof response === 'string') {\n    html = response;\n  }\n\n  html = typeof html === 'string' ? html : '';\n\n  const normalizedHtml = html.toLowerCase();\n\n  const websiteUrl =\n    business.website_url ||\n    business.websiteUri ||\n    response.website_url ||\n    response.url ||\n    '';\n\n  // -----------------------------------------------------\n  // Helper\n  // -----------------------------------------------------\n\n  const containsAny = (patterns) =>\n    patterns.some(pattern => pattern.test(normalizedHtml));\n\n  // -----------------------------------------------------\n  // Email\n  // -----------------------------------------------------\n\n  const emailMatches =\n    html.match(\n      /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}/g\n    ) || [];\n\n  const ignoredEmailDomains = [\n    'example.com',\n    'example.org',\n    'sentry.io',\n    'wixpress.com',\n    'wordpress.org',\n    'schema.org',\n  ];\n\n  const detectedEmails = [\n    ...new Set(\n      emailMatches\n        .map(email => email.toLowerCase())\n        .filter(email =>\n          !ignoredEmailDomains.some(domain =>\n            email.endsWith(`@${domain}`)\n          )\n        )\n    ),\n  ];\n\n  const hasEmail =\n    detectedEmails.length > 0 ||\n    containsAny([/mailto:/i]);\n\n  // -----------------------------------------------------\n  // WhatsApp\n  // -----------------------------------------------------\n\n  const hasWhatsApp = containsAny([\n    /wa\\.me\\//i,\n    /api\\.whatsapp\\.com/i,\n    /web\\.whatsapp\\.com/i,\n    /whatsapp:\\/\\/send/i,\n    /whatsapp/i,\n  ]);\n\n  // -----------------------------------------------------\n  // Contact Form\n  // -----------------------------------------------------\n\n  const hasFormTag = /<form[\\s>]/i.test(html);\n\n  const hasContactKeywords = containsAny([\n    /contact us/i,\n    /contact-us/i,\n    /contact_form/i,\n    /contact-form/i,\n    /get in touch/i,\n    /send message/i,\n  ]);\n\n  const hasContactForm =\n    hasFormTag && hasContactKeywords;\n\n  // -----------------------------------------------------\n  // Booking\n  // -----------------------------------------------------\n\n  const hasBookingSystem = containsAny([\n    /book now/i,\n    /book appointment/i,\n    /schedule appointment/i,\n    /make an appointment/i,\n    /reserve now/i,\n    /reservation/i,\n    /booking/i,\n    /calendly/i,\n    /acuityscheduling/i,\n    /simplybook/i,\n    /setmore/i,\n    /appointment/i,\n  ]);\n\n  // -----------------------------------------------------\n  // Chatbot\n  // -----------------------------------------------------\n\n  const hasChatbot = containsAny([\n    /intercom/i,\n    /crisp\\.chat/i,\n    /tawk\\.to/i,\n    /tidio/i,\n    /drift/i,\n    /zendesk/i,\n    /freshchat/i,\n    /livechat/i,\n    /hubspot.*chat/i,\n    /chatbot/i,\n    /chat-widget/i,\n    /live chat/i,\n  ]);\n\n  // -----------------------------------------------------\n  // Social\n  // -----------------------------------------------------\n\n  const socialPlatforms = {\n    facebook: /facebook\\.com/i.test(normalizedHtml),\n    instagram: /instagram\\.com/i.test(normalizedHtml),\n    linkedin: /linkedin\\.com/i.test(normalizedHtml),\n    youtube: /youtube\\.com|youtu\\.be/i.test(normalizedHtml),\n    tiktok: /tiktok\\.com/i.test(normalizedHtml),\n    twitter_x: /twitter\\.com|x\\.com/i.test(normalizedHtml),\n  };\n\n  const detectedSocialPlatforms =\n    Object.entries(socialPlatforms)\n      .filter(([, detected]) => detected)\n      .map(([platform]) => platform);\n\n  const hasSocialLinks =\n    detectedSocialPlatforms.length > 0;\n\n  // -----------------------------------------------------\n  // Other signals\n  // -----------------------------------------------------\n\n  const websiteAccessible =\n    html.trim().length >= 100;\n\n  const websiteSecure =\n    typeof websiteUrl === 'string' &&\n    websiteUrl.toLowerCase().startsWith('https://');\n\n  const hasPhoneOnWebsite = containsAny([\n    /tel:/i,\n    /\\+92[\\s-]?\\d/i,\n  ]);\n\n  const hasGoogleMapsEmbed = containsAny([\n    /google\\.com\\/maps/i,\n    /maps\\.googleapis\\.com/i,\n    /maps\\.app\\.goo\\.gl/i,\n  ]);\n\n  const isMobileResponsive = containsAny([\n    /name=[\"']viewport[\"']/i,\n    /width=device-width/i,\n  ]);\n\n  // -----------------------------------------------------\n  // Feature summary\n  // -----------------------------------------------------\n\n  const detectedFeatures = [];\n  const missingFeatures = [];\n\n  const featureChecks = {\n    email: hasEmail,\n    whatsapp: hasWhatsApp,\n    contact_form: hasContactForm,\n    booking_system: hasBookingSystem,\n    chatbot: hasChatbot,\n    social_links: hasSocialLinks,\n    phone_on_website: hasPhoneOnWebsite,\n    google_maps: hasGoogleMapsEmbed,\n    mobile_responsive: isMobileResponsive,\n  };\n\n  for (const [feature, detected] of Object.entries(featureChecks)) {\n    if (detected) {\n      detectedFeatures.push(feature);\n    } else {\n      missingFeatures.push(feature);\n    }\n  }\n\n  // -----------------------------------------------------\n  // Return ONE output item for EACH input item\n  // -----------------------------------------------------\n\n  return {\n    json: {\n      ...business,\n\n      website_available: true,\n\n      website_status: websiteAccessible\n        ? 'website_researched'\n        : 'website_unreachable',\n\n      website_accessible: websiteAccessible,\n      website_secure: websiteSecure,\n\n      has_email: hasEmail,\n      detected_emails: detectedEmails,\n\n      has_whatsapp: hasWhatsApp,\n      has_contact_form: hasContactForm,\n      has_booking_system: hasBookingSystem,\n      has_chatbot: hasChatbot,\n\n      has_social_links: hasSocialLinks,\n      detected_social_platforms:\n        detectedSocialPlatforms,\n\n      has_phone_on_website: hasPhoneOnWebsite,\n      has_google_maps_embed: hasGoogleMapsEmbed,\n      is_mobile_responsive: isMobileResponsive,\n\n      detected_features: detectedFeatures,\n      missing_features: missingFeatures,\n\n      detected_feature_count:\n        detectedFeatures.length,\n\n      missing_feature_count:\n        missingFeatures.length,\n\n      research_status: websiteAccessible\n        ? 'completed'\n        : 'failed',\n\n      research_reason: websiteAccessible\n        ? 'Website HTML analyzed successfully'\n        : 'Website HTML was empty, blocked, or unavailable',\n\n      feature_detection_version: '2.1',\n      analyzed_at: new Date().toISOString(),\n    },\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3872,
+        -752
+      ],
+      "id": "85bc39b0-2390-4fb4-b339-6013c4298c5a",
+      "name": "Website Feature Detection"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Add a new field called 'myNewField' to the JSON of the item\nconst item = $input.item.json;\n\n// ---------------------------------------\n// Existing publicly available contact data\n// ---------------------------------------\nconst phoneNumber = String(item.phone_number || \"\").trim();\n\nconst detectedEmails = Array.isArray(item.detected_emails)\n  ? item.detected_emails.filter(Boolean)\n  : [];\n\nconst detectedSocialPlatforms = Array.isArray(\n  item.detected_social_platforms\n)\n  ? item.detected_social_platforms.filter(Boolean)\n  : [];\n\nconst websiteUrl = String(item.website_url || \"\").trim();\nconst googleMapsUrl = String(item.google_maps_url || \"\").trim();\n\nconst hasWebsite = Boolean(item.website_available);\nconst hasEmail =\n  Boolean(item.has_email) && detectedEmails.length > 0;\n\nconst hasWhatsApp = Boolean(item.has_whatsapp);\nconst hasSocialLinks = Boolean(item.has_social_links);\n\n// ---------------------------------------\n// Primary public email\n// ---------------------------------------\nconst primaryEmail =\n  detectedEmails.length > 0 ? detectedEmails[0] : \"\";\n\n// ---------------------------------------\n// Contact channels\n// ---------------------------------------\nconst availableContactChannels = [];\n\nif (primaryEmail) {\n  availableContactChannels.push(\"email\");\n}\n\nif (hasWhatsApp && phoneNumber) {\n  availableContactChannels.push(\"whatsapp\");\n}\n\nif (phoneNumber) {\n  availableContactChannels.push(\"phone\");\n}\n\nif (hasSocialLinks && detectedSocialPlatforms.length > 0) {\n  for (const platform of detectedSocialPlatforms) {\n    availableContactChannels.push(platform);\n  }\n}\n\nif (googleMapsUrl) {\n  availableContactChannels.push(\"google_maps\");\n}\n\n// Remove duplicates\nconst uniqueContactChannels = [\n  ...new Set(availableContactChannels)\n];\n\n// ---------------------------------------\n// Best contact method\n// ---------------------------------------\nlet primaryContactMethod = \"none\";\n\nif (primaryEmail) {\n  primaryContactMethod = \"email\";\n} else if (hasWhatsApp && phoneNumber) {\n  primaryContactMethod = \"whatsapp\";\n} else if (phoneNumber) {\n  primaryContactMethod = \"phone\";\n} else if (detectedSocialPlatforms.length > 0) {\n  primaryContactMethod = detectedSocialPlatforms[0];\n}\n\n// ---------------------------------------\n// Contact confidence\n// ---------------------------------------\nlet contactConfidence = \"Low\";\n\nif (primaryEmail && phoneNumber) {\n  contactConfidence = \"High\";\n} else if (\n  primaryEmail ||\n  phoneNumber ||\n  detectedSocialPlatforms.length > 0\n) {\n  contactConfidence = \"Medium\";\n}\n\n// ---------------------------------------\n// Contact discovery status\n// ---------------------------------------\nconst hasPublicContact =\n  primaryEmail !== \"\" ||\n  phoneNumber !== \"\" ||\n  detectedSocialPlatforms.length > 0;\n\nconst contactDiscoveryStatus = hasPublicContact\n  ? \"contact_found\"\n  : \"contact_not_found\";\n\n// ---------------------------------------\n// Outreach readiness\n// ---------------------------------------\nlet outreachReady = false;\nlet outreachBlockReason = \"\";\n\nif (primaryEmail || phoneNumber) {\n  outreachReady = true;\n} else {\n  outreachBlockReason =\n    \"No public email or phone number is available.\";\n}\n\n// ---------------------------------------\n// Final output\n// ---------------------------------------\nreturn {\n  json: {\n    ...item,\n\n    public_contact_email: primaryEmail,\n    public_contact_phone: phoneNumber,\n\n    public_whatsapp_available:\n      hasWhatsApp && phoneNumber !== \"\",\n\n    public_social_platforms:\n      detectedSocialPlatforms,\n\n    available_contact_channels:\n      uniqueContactChannels,\n\n    primary_contact_method:\n      primaryContactMethod,\n\n    contact_confidence:\n      contactConfidence,\n\n    public_contact_found:\n      hasPublicContact,\n\n    contact_discovery_status:\n      contactDiscoveryStatus,\n\n    outreach_ready:\n      outreachReady,\n\n    outreach_block_reason:\n      outreachBlockReason,\n\n    public_contact_source: {\n      email: primaryEmail\n        ? \"Website public content\"\n        : \"\",\n      phone: phoneNumber\n        ? \"Google Places API\"\n        : \"\",\n      social: detectedSocialPlatforms.length > 0\n        ? \"Website public content\"\n        : \"\",\n      website: hasWebsite\n        ? websiteUrl\n        : \"\",\n      google_maps: googleMapsUrl\n    },\n\n    contact_discovery_version: \"1.0\",\n    contact_discovered_at:\n      new Date().toISOString()\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3824,
+        -368
+      ],
+      "id": "cf3ec569-c786-40dd-b2ae-69b82b962f43",
+      "name": "Public Contact Discovery"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Add a new field called 'myNewField' to the JSON of the item\nconst item = $input.item.json;\n\n// --------------------------------------\n// Existing data\n// --------------------------------------\nconst opportunityScore = Number(item.opportunity_score || 0);\nconst opportunityStatus = String(item.opportunity_status || \"\");\nconst priority = String(item.priority || \"\");\n\nconst publicContactFound = Boolean(item.public_contact_found);\nconst outreachReady = Boolean(item.outreach_ready);\n\nconst publicEmail = String(item.public_contact_email || \"\").trim();\nconst publicPhone = String(item.public_contact_phone || \"\").trim();\n\nconst websiteAvailable = Boolean(item.website_available);\nconst websiteAccessible = Boolean(item.website_accessible);\n\nconst rating = Number(item.rating || 0);\nconst reviewCount = Number(item.review_count || 0);\n\n// --------------------------------------\n// Qualification checks\n// --------------------------------------\nconst qualificationChecks = {\n  has_public_contact:\n    publicContactFound || publicEmail !== \"\" || publicPhone !== \"\",\n\n  outreach_ready:\n    outreachReady || publicEmail !== \"\" || publicPhone !== \"\",\n\n  valid_opportunity:\n    opportunityScore >= 30,\n\n  valid_business_profile:\n    Boolean(item.business_name) &&\n    Boolean(item.formatted_address),\n\n  business_reputation:\n    rating >= 3.5 || reviewCount >= 5,\n\n  website_or_strong_need:\n    websiteAvailable\n      ? websiteAccessible\n      : opportunityScore >= 60\n};\n\n// --------------------------------------\n// Qualification result\n// --------------------------------------\nconst failedChecks = Object.entries(qualificationChecks)\n  .filter(([, passed]) => !passed)\n  .map(([check]) => check);\n\nconst passedCheckCount = Object.values(qualificationChecks)\n  .filter(Boolean).length;\n\nconst totalCheckCount = Object.keys(qualificationChecks).length;\n\n// --------------------------------------\n// Qualified / Not Qualified\n// --------------------------------------\nlet isQualified = false;\nlet qualificationStatus = \"Not Qualified\";\n\nif (\n  qualificationChecks.has_public_contact &&\n  qualificationChecks.outreach_ready &&\n  qualificationChecks.valid_opportunity &&\n  qualificationChecks.valid_business_profile\n) {\n  isQualified = true;\n  qualificationStatus = \"Qualified\";\n}\n\n// --------------------------------------\n// Qualification level\n// --------------------------------------\nlet qualificationLevel = \"Low\";\n\nif (\n  isQualified &&\n  opportunityScore >= 70 &&\n  (publicEmail || publicPhone)\n) {\n  qualificationLevel = \"High\";\n} else if (isQualified) {\n  qualificationLevel = \"Medium\";\n}\n\n// --------------------------------------\n// Reason\n// --------------------------------------\nlet qualificationReason = \"\";\n\nif (isQualified) {\n  qualificationReason =\n    `Lead is qualified because a public contact method is available and the opportunity score is ${opportunityScore}.`;\n} else if (!qualificationChecks.has_public_contact) {\n  qualificationReason =\n    \"Lead is not qualified because no public email or phone number was found.\";\n} else if (!qualificationChecks.valid_opportunity) {\n  qualificationReason =\n    `Lead is not qualified because the opportunity score is too low (${opportunityScore}).`;\n} else if (!qualificationChecks.valid_business_profile) {\n  qualificationReason =\n    \"Lead is not qualified because the business profile is incomplete.\";\n} else {\n  qualificationReason =\n    `Lead failed qualification checks: ${failedChecks.join(\", \")}.`;\n}\n\n// --------------------------------------\n// Next action\n// --------------------------------------\nlet nextAction = \"Review Manually\";\n\nif (isQualified && qualificationLevel === \"High\") {\n  nextAction = \"Send to Lead Scoring\";\n} else if (isQualified) {\n  nextAction = \"Send to Lead Scoring\";\n} else if (!qualificationChecks.has_public_contact) {\n  nextAction = \"Attempt Additional Contact Research\";\n}\n\n// --------------------------------------\n// Final output\n// --------------------------------------\nreturn {\n  json: {\n    ...item,\n\n    qualified: isQualified,\n    qualification_status: qualificationStatus,\n    qualification_level: qualificationLevel,\n\n    qualification_checks: qualificationChecks,\n    passed_qualification_checks: passedCheckCount,\n    total_qualification_checks: totalCheckCount,\n    failed_qualification_checks: failedChecks,\n\n    qualification_reason: qualificationReason,\n    next_action: nextAction,\n\n    lead_qualification_status: \"completed\",\n    lead_qualification_version: \"1.0\",\n    qualified_at: new Date().toISOString()\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4032,
+        -368
+      ],
+      "id": "518a63b6-4896-4fc9-bb45-3b704ae86bb9",
+      "name": "Lead Qualification"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// =====================================================\n// Nexora AI Business OS\n// Lead Scoring — Dubai Market\n// Supports snake_case + existing field names\n// =====================================================\n\nconst item = $input.item.json;\n\n// -----------------------------------------------------\n// Helper: read multiple possible field names\n// -----------------------------------------------------\nfunction getValue(...keys) {\n  for (const key of keys) {\n    if (\n      item[key] !== undefined &&\n      item[key] !== null &&\n      item[key] !== \"\"\n    ) {\n      return item[key];\n    }\n  }\n  return \"\";\n}\n\nfunction toBool(value) {\n  if (value === true) return true;\n\n  if (typeof value === \"string\") {\n    return [\n      \"true\",\n      \"yes\",\n      \"1\",\n      \"available\",\n      \"qualified\",\n      \"ready\"\n    ].includes(value.toLowerCase().trim());\n  }\n\n  return Boolean(value);\n}\n\n// -----------------------------------------------------\n// Input values\n// -----------------------------------------------------\n\nconst opportunityScore = Number(\n  getValue(\n    \"opportunity_score\",\n    \"Opportunity Score\"\n  ) || 0\n);\n\nconst qualificationStatus = String(\n  getValue(\n    \"qualification_status\",\n    \"Qualification Status\"\n  )\n).toLowerCase();\n\nconst qualificationLevel = String(\n  getValue(\n    \"qualification_level\",\n    \"Qualification Level\"\n  )\n).toLowerCase();\n\nconst contactConfidence = String(\n  getValue(\n    \"contact_confidence\",\n    \"Contact Confidence\"\n  )\n).toLowerCase();\n\nconst priority = String(\n  getValue(\n    \"priority\",\n    \"Opportunity Priority\"\n  )\n).toLowerCase();\n\nconst websiteAvailable = toBool(\n  getValue(\n    \"website_available\",\n    \"Website Available\"\n  )\n);\n\nconst outreachReady = toBool(\n  getValue(\n    \"outreach_ready\",\n    \"Outreach Ready\"\n  )\n);\n\nconst publicContactFound = toBool(\n  getValue(\n    \"public_contact_found\",\n    \"Public Contact Found\"\n  )\n);\n\nconst publicEmail = String(\n  getValue(\n    \"public_contact_email\",\n    \"Public Contact Email\",\n    \"Email\"\n  )\n).trim();\n\nconst publicPhone = String(\n  getValue(\n    \"public_contact_phone\",\n    \"Public Contact Phone\",\n    \"Phone\"\n  )\n).trim();\n\nconst whatsappAvailable = toBool(\n  getValue(\n    \"public_whatsapp_available\",\n    \"WhatsApp Available\"\n  )\n);\n\nconst rating = Number(\n  getValue(\n    \"rating\",\n    \"Rating\"\n  ) || 0\n);\n\nconst reviewCount = Number(\n  getValue(\n    \"review_count\",\n    \"Review Count\"\n  ) || 0\n);\n\nconst missingFeaturesRaw = getValue(\n  \"missing_features\",\n  \"Missing Features\"\n);\n\nconst recommendedServicesRaw = getValue(\n  \"recommended_services\",\n  \"Recommended Services\"\n);\n\nconst missingFeatures = Array.isArray(missingFeaturesRaw)\n  ? missingFeaturesRaw\n  : String(missingFeaturesRaw || \"\")\n      .split(\",\")\n      .map(x => x.trim())\n      .filter(Boolean);\n\nconst recommendedServices = Array.isArray(\n  recommendedServicesRaw\n)\n  ? recommendedServicesRaw\n  : String(recommendedServicesRaw || \"\")\n      .split(\",\")\n      .map(x => x.trim())\n      .filter(Boolean);\n\nconst primaryService = String(\n  getValue(\n    \"primary_recommended_service\",\n    \"Primary Recommended Service\",\n    \"Primary Service\"\n  )\n).toLowerCase();\n\nconst businessName = String(\n  getValue(\n    \"business_name\",\n    \"Business Name\"\n  )\n);\n\n// -----------------------------------------------------\n// Lead Score\n// -----------------------------------------------------\n\nlet score = 0;\n\nconst scoreBreakdown = {\n  opportunity: 0,\n  qualification: 0,\n  contact_quality: 0,\n  outreach_readiness: 0,\n  business_reputation: 0,\n  digital_need: 0\n};\n\n// Opportunity\nscoreBreakdown.opportunity = Math.min(\n  Math.round(opportunityScore * 0.35),\n  35\n);\n\nscore += scoreBreakdown.opportunity;\n\n// Qualification\nif (qualificationStatus === \"qualified\") {\n\n  if (qualificationLevel === \"high\") {\n    scoreBreakdown.qualification = 20;\n  } else if (qualificationLevel === \"medium\") {\n    scoreBreakdown.qualification = 14;\n  } else {\n    scoreBreakdown.qualification = 8;\n  }\n}\n\nscore += scoreBreakdown.qualification;\n\n// Contact\nif (\n  contactConfidence === \"high\" &&\n  publicEmail &&\n  publicPhone\n) {\n  scoreBreakdown.contact_quality = 15;\n\n} else if (\n  contactConfidence === \"high\" ||\n  publicEmail ||\n  publicPhone\n) {\n  scoreBreakdown.contact_quality = 10;\n\n} else if (publicContactFound) {\n  scoreBreakdown.contact_quality = 5;\n}\n\nif (whatsappAvailable) {\n  scoreBreakdown.contact_quality = Math.min(\n    scoreBreakdown.contact_quality + 2,\n    15\n  );\n}\n\nscore += scoreBreakdown.contact_quality;\n\n// Outreach readiness\nif (\n  outreachReady &&\n  (publicEmail || publicPhone)\n) {\n  scoreBreakdown.outreach_readiness = 10;\n\n} else if (publicContactFound) {\n  scoreBreakdown.outreach_readiness = 5;\n}\n\nscore += scoreBreakdown.outreach_readiness;\n\n// Reputation\nif (\n  rating >= 4.5 &&\n  reviewCount >= 50\n) {\n  scoreBreakdown.business_reputation = 10;\n\n} else if (\n  rating >= 4.2 &&\n  reviewCount >= 20\n) {\n  scoreBreakdown.business_reputation = 8;\n\n} else if (\n  rating >= 4.0 &&\n  reviewCount >= 5\n) {\n  scoreBreakdown.business_reputation = 6;\n\n} else if (rating > 0) {\n  scoreBreakdown.business_reputation = 3;\n}\n\nscore += scoreBreakdown.business_reputation;\n\n// Digital need\nif (!websiteAvailable) {\n  scoreBreakdown.digital_need = 10;\n\n} else if (missingFeatures.length >= 4) {\n  scoreBreakdown.digital_need = 8;\n\n} else if (missingFeatures.length >= 2) {\n  scoreBreakdown.digital_need = 5;\n\n} else if (missingFeatures.length === 1) {\n  scoreBreakdown.digital_need = 2;\n}\n\nscore += scoreBreakdown.digital_need;\n\n// -----------------------------------------------------\n// Penalties\n// -----------------------------------------------------\n\nconst scorePenalties = [];\n\nif (qualificationStatus !== \"qualified\") {\n  score -= 30;\n  scorePenalties.push(\"Lead is not qualified\");\n}\n\nif (!publicContactFound) {\n  score -= 20;\n  scorePenalties.push(\"No public contact found\");\n}\n\nif (!outreachReady) {\n  score -= 15;\n  scorePenalties.push(\"Lead is not outreach ready\");\n}\n\nif (!businessName) {\n  score -= 10;\n  scorePenalties.push(\"Business name is missing\");\n}\n\nscore = Math.max(\n  0,\n  Math.min(\n    Math.round(score),\n    100\n  )\n);\n\n// -----------------------------------------------------\n// Grade\n// -----------------------------------------------------\n\nlet leadGrade = \"D\";\n\nif (score >= 90) {\n  leadGrade = \"A+\";\n} else if (score >= 80) {\n  leadGrade = \"A\";\n} else if (score >= 70) {\n  leadGrade = \"B\";\n} else if (score >= 55) {\n  leadGrade = \"C\";\n}\n\n// -----------------------------------------------------\n// Priority\n// -----------------------------------------------------\n\nlet finalPriority = \"Low\";\n\nif (score >= 80) {\n  finalPriority = \"Critical\";\n} else if (score >= 70) {\n  finalPriority = \"High\";\n} else if (score >= 55) {\n  finalPriority = \"Medium\";\n}\n\n// -----------------------------------------------------\n// Sales Queue\n// -----------------------------------------------------\n\nlet salesQueue = \"Low Priority Queue\";\nlet recommendedFollowUp = \"Within 7 days\";\n\nif (score >= 80) {\n  salesQueue = \"Immediate Outreach\";\n  recommendedFollowUp = \"Within 24 hours\";\n\n} else if (score >= 70) {\n  salesQueue = \"Priority Outreach\";\n  recommendedFollowUp = \"Within 48 hours\";\n\n} else if (score >= 55) {\n  salesQueue = \"Standard Outreach\";\n  recommendedFollowUp = \"Within 3 days\";\n}\n\n// -----------------------------------------------------\n// Conversion\n// -----------------------------------------------------\n\nlet conversionProbability = \"Low\";\nlet estimatedConversionPercent = 10;\n\nif (score >= 85) {\n  conversionProbability = \"Very High\";\n  estimatedConversionPercent = 70;\n\n} else if (score >= 75) {\n  conversionProbability = \"High\";\n  estimatedConversionPercent = 50;\n\n} else if (score >= 60) {\n  conversionProbability = \"Medium\";\n  estimatedConversionPercent = 30;\n\n} else if (score >= 40) {\n  conversionProbability = \"Low\";\n  estimatedConversionPercent = 15;\n}\n\n// =====================================================\n// DUBAI MARKET PRICING\n// =====================================================\n\nlet estimatedDealValue = {\n  minimum: 750,\n  maximum: 2500,\n  currency: \"AED\"\n};\n\nif (\n  !websiteAvailable ||\n  primaryService.includes(\"website\")\n) {\n\n  estimatedDealValue = {\n    minimum: 2500,\n    maximum: 6000,\n    currency: \"AED\"\n  };\n\n} else if (\n  primaryService.includes(\"chatbot\") ||\n  primaryService.includes(\"ai customer\")\n) {\n\n  estimatedDealValue = {\n    minimum: 1500,\n    maximum: 4000,\n    currency: \"AED\"\n  };\n\n} else if (\n  primaryService.includes(\"whatsapp\")\n) {\n\n  estimatedDealValue = {\n    minimum: 1500,\n    maximum: 4000,\n    currency: \"AED\"\n  };\n\n} else if (\n  primaryService.includes(\"booking\")\n) {\n\n  estimatedDealValue = {\n    minimum: 1200,\n    maximum: 3500,\n    currency: \"AED\"\n  };\n\n} else if (\n  primaryService.includes(\"reputation\") ||\n  primaryService.includes(\"google maps\")\n) {\n\n  estimatedDealValue = {\n    minimum: 750,\n    maximum: 2000,\n    currency: \"AED\"\n  };\n}\n\n// -----------------------------------------------------\n// CRM\n// -----------------------------------------------------\n\nconst crmReady =\n  qualificationStatus === \"qualified\" &&\n  publicContactFound &&\n  outreachReady;\n\nconst crmStatus = crmReady\n  ? \"Ready for CRM\"\n  : \"Manual Review Required\";\n\n// -----------------------------------------------------\n// Reason\n// -----------------------------------------------------\n\nlet leadScoringReason = \"\";\n\nif (score >= 80) {\n\n  leadScoringReason =\n    \"Strong opportunity with reliable contact information and high outreach readiness.\";\n\n} else if (score >= 70) {\n\n  leadScoringReason =\n    \"Good sales opportunity with sufficient contact information and qualification signals.\";\n\n} else if (score >= 55) {\n\n  leadScoringReason =\n    \"Valid lead with moderate sales potential. Standard outreach is recommended.\";\n\n} else {\n\n  leadScoringReason =\n    \"Lead has limited sales potential or requires additional review.\";\n}\n\n// =====================================================\n// FINAL OUTPUT\n// =====================================================\n\nreturn {\n\n  json: {\n\n    ...item,\n\n    // Lead scoring\n    lead_score: score,\n    lead_grade: leadGrade,\n    final_lead_priority: finalPriority,\n\n    score_breakdown: scoreBreakdown,\n    score_penalties: scorePenalties,\n\n    // Sales\n    sales_queue: salesQueue,\n    recommended_follow_up: recommendedFollowUp,\n\n    // Conversion\n    conversion_probability: conversionProbability,\n    estimated_conversion_percent:\n      estimatedConversionPercent,\n\n    // Dubai pricing\n    estimated_deal_value:\n      estimatedDealValue,\n\n    deal_value_min:\n      estimatedDealValue.minimum,\n\n    deal_value_max:\n      estimatedDealValue.maximum,\n\n    deal_currency:\n      estimatedDealValue.currency,\n\n    // CRM\n    crm_ready: crmReady,\n    crm_status: crmStatus,\n\n    // Reason\n    lead_scoring_reason:\n      leadScoringReason,\n\n    scoring_recommended_services:\n      recommendedServices,\n\n    original_opportunity_priority:\n      priority,\n\n    // Debug fields\n    pricing_market:\n      \"Dubai\",\n\n    pricing_service:\n      primaryService,\n\n    pricing_debug_website_available:\n      websiteAvailable,\n\n    lead_scoring_status:\n      \"completed\",\n\n    lead_scoring_version:\n      \"3.0-Dubai\",\n\n    lead_scored_at:\n      new Date().toISOString()\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4224,
+        -368
+      ],
+      "id": "77b68156-15cb-475b-b30e-1a24f127323b",
+      "name": "Lead Scoring"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1f4G_lTK0g68Y0lGjeAKQ4g9N4VwWv9yNfH4wOhF7jAs",
+          "mode": "list",
+          "cachedResultName": "Nexora AI CRM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1f4G_lTK0g68Y0lGjeAKQ4g9N4VwWv9yNfH4wOhF7jAs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1f4G_lTK0g68Y0lGjeAKQ4g9N4VwWv9yNfH4wOhF7jAs/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Lead ID": "={{$json.place_id}}",
+            "Business Name": "={{$json.business_name}}",
+            "Industry": "={{$json.target_industry}}",
+            "Area": "={{$json.target_area}}",
+            "City": "={{$json.target_city}}",
+            "Address": "={{$json.formatted_address}}",
+            "Phone": "={{$json.public_contact_phone}}",
+            "Email": "={{$json.public_contact_email}}",
+            "Website": "={{$json.website_url}}",
+            "Google Maps": "={{$json.google_maps_url}}",
+            "Rating": "={{$json.rating}}",
+            "Review Count": "={{$json.review_count}}",
+            "Website Available": "={{$json.website_available}}",
+            "Website Accessible": "={{$json.website_accessible}}",
+            "WhatsApp Available": "={{$json.public_whatsapp_available}}",
+            "Contact Form": "={{$json.has_contact_form}}",
+            "Booking System": "={{$json.has_booking_system}}",
+            "Chatbot": "={{$json.has_chatbot}}",
+            "Social Platforms": "={{($json.public_social_platforms || []).join(\", \")}}",
+            "Missing Features": "={{($json.missing_features || []).join(\", \")}}",
+            "Opportunity Score": "={{$json.opportunity_score}}",
+            "Opportunity Status": "={{$json.opportunity_status}}",
+            "Opportunity Priority": "={{$json.priority}}",
+            "Primary Service": "={{$json.primary_recommended_service}}",
+            "Recommended Services": "={{($json.recommended_services || []).join(\", \")}}",
+            "Qualified": "={{$json.qualified}}",
+            "Qualification Status": "={{$json.qualification_status}}",
+            "Qualification Level": "={{$json.qualification_level}}",
+            "Qualification Reason": "={{$json.qualification_reason}}",
+            "Contact Confidence": "={{$json.contact_confidence}}",
+            "Primary Contact Method": "={{$json.primary_contact_method}}",
+            "Contact Channels": "={{($json.available_contact_channels || []).join(\", \")}}",
+            "Outreach Ready": "={{$json.outreach_ready}}",
+            "Lead Score": "={{$json.lead_score}}",
+            "Lead Grade": "={{$json.lead_grade}}",
+            "Final Lead Priority": "={{$json.final_lead_priority}}",
+            "Sales Queue": "={{$json.sales_queue}}",
+            "Recommended Follow-up": "={{$json.recommended_follow_up}}",
+            "Conversion Probability": "={{$json.conversion_probability}}",
+            "Estimated Conversion %": "={{$json.estimated_conversion_percent}}",
+            "Deal Value Min (PKR)": "={{ $json.deal_value_min }}",
+            "Deal Value Max (PKR)": "={{ $json.deal_value_max }}",
+            "CRM Ready": "={{$json.crm_ready}}",
+            "CRM Status": "={{$json.crm_status}}",
+            "Lead Status": "Qualified"
+          },
+          "matchingColumns": [
+            "Lead ID"
+          ],
+          "schema": [
+            {
+              "id": "Lead ID",
+              "displayName": "Lead ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Business Name",
+              "displayName": "Business Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Industry",
+              "displayName": "Industry",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Area",
+              "displayName": "Area",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "City",
+              "displayName": "City",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Address",
+              "displayName": "Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Website",
+              "displayName": "Website",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Google Maps",
+              "displayName": "Google Maps",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Rating",
+              "displayName": "Rating",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Review Count",
+              "displayName": "Review Count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Website Available",
+              "displayName": "Website Available",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Website Accessible",
+              "displayName": "Website Accessible",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "WhatsApp Available",
+              "displayName": "WhatsApp Available",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Contact Form",
+              "displayName": "Contact Form",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Booking System",
+              "displayName": "Booking System",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Chatbot",
+              "displayName": "Chatbot",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Social Platforms",
+              "displayName": "Social Platforms",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Missing Features",
+              "displayName": "Missing Features",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Opportunity Score",
+              "displayName": "Opportunity Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Opportunity Status",
+              "displayName": "Opportunity Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Opportunity Priority",
+              "displayName": "Opportunity Priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Primary Service",
+              "displayName": "Primary Service",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Recommended Services",
+              "displayName": "Recommended Services",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Qualified",
+              "displayName": "Qualified",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Qualification Status",
+              "displayName": "Qualification Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Qualification Level",
+              "displayName": "Qualification Level",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Qualification Reason",
+              "displayName": "Qualification Reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Contact Confidence",
+              "displayName": "Contact Confidence",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Primary Contact Method",
+              "displayName": "Primary Contact Method",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Contact Channels",
+              "displayName": "Contact Channels",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Outreach Ready",
+              "displayName": "Outreach Ready",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Lead Score",
+              "displayName": "Lead Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Lead Grade",
+              "displayName": "Lead Grade",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Final Lead Priority",
+              "displayName": "Final Lead Priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Sales Queue",
+              "displayName": "Sales Queue",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Recommended Follow-up",
+              "displayName": "Recommended Follow-up",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Conversion Probability",
+              "displayName": "Conversion Probability",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Estimated Conversion %",
+              "displayName": "Estimated Conversion %",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Deal Value Min (PKR)",
+              "displayName": "Deal Value Min (PKR)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Deal Value Max (PKR)",
+              "displayName": "Deal Value Max (PKR)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "CRM Ready",
+              "displayName": "CRM Ready",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "CRM Status",
+              "displayName": "CRM Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Lead Status",
+              "displayName": "Lead Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Assigned To",
+              "displayName": "Assigned To",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "First Contact Date",
+              "displayName": "First Contact Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Last Contact Date",
+              "displayName": "Last Contact Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Next Follow-up",
+              "displayName": "Next Follow-up",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Meeting Status",
+              "displayName": "Meeting Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Meeting Date",
+              "displayName": "Meeting Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        4400,
+        -368
+      ],
+      "id": "973d6093-9299-489f-8c9b-55c515761a1f",
+      "name": "Save CRM",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "PtvxhEXdJBzZLRdv",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "DIlXyIaUyTMdcsf3",
+          "mode": "list",
+          "cachedResultName": "My Sub-Workflow 3",
+          "cachedResultUrl": "/workflow/DIlXyIaUyTMdcsf3"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": true,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        2240,
+        -176
+      ],
+      "id": "00402c97-c26d-41a4-95a5-bdcfc1aafe00",
+      "name": "Start Outreach Engine"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\nreturn items.map((item, index) => {\n  const originalUrl = String(item.json.website_url || '').trim();\n\n  let normalizedUrl = '';\n  let websiteUrlValid = false;\n  let websiteUrlError = '';\n\n  if (!originalUrl) {\n    websiteUrlError = 'Website URL is empty';\n  } else {\n    let url = originalUrl;\n\n    // Protocol missing ho to HTTPS add karo\n    if (!/^https?:\\/\\//i.test(url)) {\n      url = `https://${url}`;\n    }\n\n    // Domain extract karo\n    const domainMatch = url.match(\n      /^https?:\\/\\/(?:www\\.)?([^\\/\\s?#]+)(?:[\\/?#]|$)/i\n    );\n\n    if (!domainMatch) {\n      websiteUrlError = 'Invalid website URL format';\n    } else {\n      const hostname = domainMatch[1];\n\n      const validHostname =\n        hostname.includes('.') &&\n        !hostname.includes(' ') &&\n        !hostname.startsWith('.') &&\n        !hostname.endsWith('.');\n\n      if (validHostname) {\n        normalizedUrl = url;\n        websiteUrlValid = true;\n      } else {\n        websiteUrlError = 'Invalid domain';\n      }\n    }\n  }\n\n  return {\n    json: {\n      ...item.json,\n      original_website_url: originalUrl,\n      normalized_website_url: normalizedUrl,\n      website_url_valid: websiteUrlValid,\n      website_url_error: websiteUrlError,\n    },\n    pairedItem: {\n      item: index,\n    },\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3152,
+        -720
+      ],
+      "id": "46c88cef-51ad-4b59-baae-c956f72e35dc",
+      "name": "Normalize Website URL"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "a690ce44-8e3b-4b20-9ecc-64452566034a",
+              "leftValue": "={{ $json.website_url_valid }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        3376,
+        -720
+      ],
+      "id": "a3727413-5055-4ab2-b0a7-97cfa74f5860",
+      "name": "Valid Website URL"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "qyviwwDPKksZniC6",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/qyviwwDPKksZniC6",
+          "cachedResultName": "Reply Intelligence Engine"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        2656,
+        128
+      ],
+      "id": "31fcfae2-3de2-4c65-a394-5d655cc2f17a",
+      "name": "Start Reply Intelligence Engine"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        2000,
+        -192
+      ],
+      "id": "bd45a9b7-0122-4178-b817-718f1223c651",
+      "name": "Process Outreach Leads One by One"
+    },
+    {
+      "parameters": {
+        "amount": 30
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2464,
+        -176
+      ],
+      "id": "b33b2d11-7cc1-4d5c-aee2-61411793518e",
+      "name": "Rate Limit Delay",
+      "webhookId": "6ed2b77f-781a-465b-ba97-76066e9d017e"
+    },
+    {
+      "parameters": {
+        "path": "analytics-dashboard",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        624
+      ],
+      "id": "51fef1a9-7364-40a0-b11e-5fa391dd3414",
+      "name": "Analytics Dashboard API",
+      "webhookId": "c51c3189-b0bc-4f6a-bbc2-897ad919c37b"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1f4G_lTK0g68Y0lGjeAKQ4g9N4VwWv9yNfH4wOhF7jAs",
+          "mode": "list",
+          "cachedResultName": "Nexora AI CRM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1f4G_lTK0g68Y0lGjeAKQ4g9N4VwWv9yNfH4wOhF7jAs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1f4G_lTK0g68Y0lGjeAKQ4g9N4VwWv9yNfH4wOhF7jAs/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        320,
+        624
+      ],
+      "id": "2df9c031-1fdc-42f6-b547-3b4dc5474aae",
+      "name": "Get Outreach Analytics Data",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "PtvxhEXdJBzZLRdv",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const market = \"UAE\";\n\nconst marketConfig = {\n  country: \"United Arab Emirates\",\n  country_code: \"AE\",\n  city: \"Dubai\",\n  currency: \"AED\",\n  timezone: \"Asia/Dubai\",\n  region_code: \"AE\"\n};\n\nconst inputItems = $input.all();\n\nreturn inputItems.map(item => ({\n  json: {\n    ...item.json,\n\n    target_market: market,\n    target_country: marketConfig.country,\n    target_country_code: marketConfig.country_code,\n    target_city: marketConfig.city,\n    currency: marketConfig.currency,\n    timezone: marketConfig.timezone,\n    region_code: marketConfig.region_code,\n\n    market_selection_status: \"completed\"\n  }\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        560,
+        192
+      ],
+      "id": "3b713656-c4e9-469c-8ced-390752c31aae",
+      "name": "Market Selector"
+    },
+    {
+      "parameters": {
+        "jsCode": "// =====================================================\n// Nexora AI Business OS\n// Prepare Dashboard Analytics\n// Dubai Outreach Intelligence\n// =====================================================\n\nconst items = $input.all();\n\nconst leads = items.map(item => item.json);\n\n// =====================================================\n// Helpers\n// =====================================================\n\nfunction getValue(lead, fields) {\n  for (const field of fields) {\n    if (\n      lead[field] !== undefined &&\n      lead[field] !== null &&\n      String(lead[field]).trim() !== \"\"\n    ) {\n      return lead[field];\n    }\n  }\n\n  return \"\";\n}\n\nfunction getNumber(lead, fields) {\n  const value = getValue(lead, fields);\n  const number = Number(value);\n\n  return Number.isFinite(number) ? number : 0;\n}\n\nfunction normalize(value) {\n  return String(value || \"\")\n    .trim()\n    .toLowerCase();\n}\n\nfunction countBy(fields) {\n  const result = {};\n\n  for (const lead of leads) {\n    const value =\n      String(getValue(lead, fields) || \"Unknown\").trim();\n\n    result[value] =\n      (result[value] || 0) + 1;\n  }\n\n  return result;\n}\n\n// =====================================================\n// Basic Summary\n// =====================================================\n\nconst totalLeads = leads.length;\n\nconst todayString =\n  new Date().toISOString().slice(0, 10);\n\nlet todayLeads = 0;\n\nfor (const lead of leads) {\n\n  const dateValue = getValue(lead, [\n    \"Date & Time\",\n    \"Created At\",\n    \"created_at\",\n    \"date\",\n    \"discovered_at\",\n    \"contact_discovered_at\",\n    \"qualified_at\",\n    \"lead_scored_at\"\n  ]);\n\n  if (!dateValue) continue;\n\n  const leadDate =\n    new Date(dateValue);\n\n  if (!isNaN(leadDate.getTime())) {\n\n    const formatted =\n      leadDate.toISOString().slice(0, 10);\n\n    if (formatted === todayString) {\n      todayLeads++;\n    }\n  }\n}\n\n// =====================================================\n// Qualified Leads\n// =====================================================\n\nlet qualifiedLeads = 0;\n\nfor (const lead of leads) {\n\n  const qualified =\n    getValue(lead, [\n      \"Qualified\",\n      \"qualified\"\n    ]);\n\n  const status =\n    normalize(\n      getValue(lead, [\n        \"Qualification Status\",\n        \"qualification_status\",\n        \"Lead Status\",\n        \"lead_status\"\n      ])\n    );\n\n  if (\n    qualified === true ||\n    normalize(qualified) === \"true\" ||\n    status === \"qualified\"\n  ) {\n    qualifiedLeads++;\n  }\n}\n\n// =====================================================\n// Outreach Ready\n// =====================================================\n\nlet outreachReady = 0;\n\nfor (const lead of leads) {\n\n  const value =\n    getValue(lead, [\n      \"Outreach Ready\",\n      \"outreach_ready\"\n    ]);\n\n  if (\n    value === true ||\n    normalize(value) === \"true\"\n  ) {\n    outreachReady++;\n  }\n}\n\n// =====================================================\n// Lead Scores\n// =====================================================\n\nlet totalLeadScore = 0;\n\nfor (const lead of leads) {\n\n  totalLeadScore +=\n    getNumber(lead, [\n      \"Lead Score\",\n      \"lead_score\"\n    ]);\n}\n\nconst averageLeadScore =\n  totalLeads > 0\n    ? Math.round(\n        totalLeadScore / totalLeads\n      )\n    : 0;\n\n// =====================================================\n// Opportunity Score\n// =====================================================\n\nlet totalOpportunityScore = 0;\n\nfor (const lead of leads) {\n\n  totalOpportunityScore +=\n    getNumber(lead, [\n      \"Opportunity Score\",\n      \"opportunity_score\"\n    ]);\n}\n\nconst averageOpportunityScore =\n  totalLeads > 0\n    ? Math.round(\n        totalOpportunityScore / totalLeads\n      )\n    : 0;\n\n// =====================================================\n// Conversion\n// =====================================================\n\nlet totalConversion = 0;\n\nfor (const lead of leads) {\n\n  totalConversion +=\n    getNumber(lead, [\n      \"Estimated Conversion %\",\n      \"estimated_conversion_percent\"\n    ]);\n}\n\nconst averageConversion =\n  totalLeads > 0\n    ? Math.round(\n        totalConversion / totalLeads\n      )\n    : 0;\n\n// =====================================================\n// AED Deal Value\n// =====================================================\n\nlet totalDealMinAED = 0;\nlet totalDealMaxAED = 0;\n\nlet leadsWithAEDPricing = 0;\n\nfor (const lead of leads) {\n\n  const minAED =\n    getNumber(lead, [\n      \"Deal Value Min (AED)\",\n      \"Deal Value Min AED\",\n      \"deal_value_min_aed\"\n    ]);\n\n  const maxAED =\n    getNumber(lead, [\n      \"Deal Value Max (AED)\",\n      \"Deal Value Max AED\",\n      \"deal_value_max_aed\"\n    ]);\n\n  if (minAED > 0 || maxAED > 0) {\n\n    totalDealMinAED += minAED;\n    totalDealMaxAED += maxAED;\n\n    leadsWithAEDPricing++;\n  }\n}\n\n// =====================================================\n// PKR pricing detection\n// =====================================================\n\nlet leadsWithPKRPricing = 0;\n\nfor (const lead of leads) {\n\n  const minPKR =\n    getNumber(lead, [\n      \"Deal Value Min (PKR)\",\n      \"estimated_deal_value_pkr_min\"\n    ]);\n\n  const maxPKR =\n    getNumber(lead, [\n      \"Deal Value Max (PKR)\",\n      \"estimated_deal_value_pkr_max\"\n    ]);\n\n  if (minPKR > 0 || maxPKR > 0) {\n    leadsWithPKRPricing++;\n  }\n}\n\n// =====================================================\n// Area Analytics\n// =====================================================\n\nconst areaAnalytics =\n  countBy([\n    \"Area\",\n    \"area\",\n    \"Target Area\",\n    \"target_area\"\n  ]);\n\n// =====================================================\n// Industry Analytics\n// =====================================================\n\nconst industryAnalytics =\n  countBy([\n    \"Industry\",\n    \"industry\",\n    \"Target Industry\",\n    \"target_industry\"\n  ]);\n\n// =====================================================\n// Lead Grade Analytics\n// =====================================================\n\nconst gradeAnalytics = {\n  \"A+\": 0,\n  \"A\": 0,\n  \"B\": 0,\n  \"C\": 0,\n  \"D\": 0\n};\n\nfor (const lead of leads) {\n\n  const grade =\n    String(\n      getValue(lead, [\n        \"Lead Grade\",\n        \"lead_grade\"\n      ]) || \"D\"\n    ).trim();\n\n  if (\n    gradeAnalytics[grade] !== undefined\n  ) {\n    gradeAnalytics[grade]++;\n  }\n}\n\n// =====================================================\n// Lead Status Analytics\n// =====================================================\n\nconst statusAnalytics =\n  countBy([\n    \"Lead Status\",\n    \"lead_status\",\n    \"CRM Status\",\n    \"crm_status\"\n  ]);\n\n// =====================================================\n// Priority Analytics\n// =====================================================\n\nconst priorityAnalytics =\n  countBy([\n    \"Final Lead Priority\",\n    \"final_lead_priority\"\n  ]);\n\n// =====================================================\n// Sales Queue Analytics\n// =====================================================\n\nconst salesQueueAnalytics =\n  countBy([\n    \"Sales Queue\",\n    \"sales_queue\"\n  ]);\n\n// =====================================================\n// Service Analytics\n// =====================================================\n\nconst serviceAnalytics =\n  countBy([\n    \"Primary Service\",\n    \"primary_service\",\n    \"Primary Recommended Service\",\n    \"primary_recommended_service\"\n  ]);\n\n// =====================================================\n// Contact Channel Analytics\n// =====================================================\n\nconst contactChannelAnalytics = {};\n\nfor (const lead of leads) {\n\n  const channels =\n    getValue(lead, [\n      \"Contact Channels\",\n      \"contact_channels\"\n    ]);\n\n  if (!channels) continue;\n\n  String(channels)\n    .split(\",\")\n    .map(channel => channel.trim())\n    .filter(Boolean)\n    .forEach(channel => {\n\n      contactChannelAnalytics[channel] =\n        (contactChannelAnalytics[channel] || 0) + 1;\n\n    });\n}\n\n// =====================================================\n// Website Opportunity\n// =====================================================\n\nlet websitesAvailable = 0;\nlet websitesMissing = 0;\n\nfor (const lead of leads) {\n\n  const website =\n    getValue(lead, [\n      \"Website Available\",\n      \"website_available\"\n    ]);\n\n  if (\n    website === true ||\n    normalize(website) === \"true\"\n  ) {\n    websitesAvailable++;\n  } else {\n    websitesMissing++;\n  }\n}\n\n// =====================================================\n// CRM Analytics\n// =====================================================\n\nlet crmReady = 0;\n\nfor (const lead of leads) {\n\n  const value =\n    getValue(lead, [\n      \"CRM Ready\",\n      \"crm_ready\"\n    ]);\n\n  if (\n    value === true ||\n    normalize(value) === \"true\"\n  ) {\n    crmReady++;\n  }\n}\n\n// =====================================================\n// Dashboard Output\n// =====================================================\n\nreturn [\n  {\n    json: {\n\n      dashboard_status: \"ready\",\n\n      dashboard_version:\n        \"3.0-Dubai\",\n\n      market:\n        \"Dubai\",\n\n      currency:\n        \"AED\",\n\n      generated_at:\n        new Date().toISOString(),\n\n      summary: {\n\n        total_leads:\n          totalLeads,\n\n        today_leads:\n          todayLeads,\n\n        qualified_leads:\n          qualifiedLeads,\n\n        outreach_ready:\n          outreachReady,\n\n        crm_ready:\n          crmReady,\n\n        average_lead_score:\n          averageLeadScore,\n\n        average_opportunity_score:\n          averageOpportunityScore,\n\n        average_conversion_percent:\n          averageConversion,\n\n        total_pipeline_min_aed:\n          totalDealMinAED,\n\n        total_pipeline_max_aed:\n          totalDealMaxAED,\n\n        leads_with_aed_pricing:\n          leadsWithAEDPricing,\n\n        leads_with_pkr_pricing:\n          leadsWithPKRPricing,\n\n        websites_available:\n          websitesAvailable,\n\n        websites_missing:\n          websitesMissing\n      },\n\n      analytics: {\n\n        areas:\n          areaAnalytics,\n\n        industries:\n          industryAnalytics,\n\n        lead_grades:\n          gradeAnalytics,\n\n        lead_status:\n          statusAnalytics,\n\n        priorities:\n          priorityAnalytics,\n\n        sales_queues:\n          salesQueueAnalytics,\n\n        services:\n          serviceAnalytics,\n\n        contact_channels:\n          contactChannelAnalytics\n      },\n\n      leads:\n        leads\n\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        624,
+        624
+      ],
+      "id": "de60b1fd-6a07-43ba-a1d6-bc0a8f55d57f",
+      "name": "Prepare Dashboard Analytics"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{$json.html}}",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "text/html; charset=utf-8"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        832,
+        864
+      ],
+      "id": "03d9715e-4f90-4b6f-8e48-7963b8c798b5",
+      "name": "Prepare Dashboard Analytics1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// =====================================================\n// Nexora AI Business OS\n// Build Premium Dashboard\n// Dubai Outreach Intelligence\n// Premium Dark UI\n// =====================================================\n\nconst data = $input.first().json;\n\nconst summary = data.summary || {};\nconst analytics = data.analytics || {};\nconst leads = Array.isArray(data.leads) ? data.leads : [];\n\n\n// =====================================================\n// Safe JSON\n// =====================================================\n\nconst safeJSON = (value) =>\n  JSON.stringify(value || {})\n    .replace(/</g, \"\\\\u003c\")\n    .replace(/>/g, \"\\\\u003e\")\n    .replace(/&/g, \"\\\\u0026\");\n\n\n// =====================================================\n// Dashboard Data\n// =====================================================\n\nconst dashboardData = {\n  summary: summary,\n  analytics: analytics,\n  leads: leads\n};\n\n\n// =====================================================\n// Helpers\n// =====================================================\n\nfunction formatNumber(value) {\n  return Number(value || 0).toLocaleString(\"en-US\");\n}\n\nfunction formatAED(value) {\n  return \"AED \" + Number(value || 0).toLocaleString(\"en-US\");\n}\n\n\n// =====================================================\n// Top Areas\n// =====================================================\n\nconst areas = analytics.areas || {};\n\nconst areaEntries = Object.entries(areas)\n  .sort((a, b) => b[1] - a[1])\n  .slice(0, 8);\n\n\n// =====================================================\n// Top Industries\n// =====================================================\n\nconst industries = analytics.industries || {};\n\nconst industryEntries = Object.entries(industries)\n  .sort((a, b) => b[1] - a[1])\n  .slice(0, 8);\n\n\n// =====================================================\n// Grade Analytics\n// =====================================================\n\nconst grades = analytics.lead_grades || {};\n\n\n// =====================================================\n// Priority Analytics\n// =====================================================\n\nconst priorities = analytics.priorities || {};\n\n\n// =====================================================\n// Service Analytics\n// =====================================================\n\nconst services = analytics.services || {};\n\nconst serviceEntries = Object.entries(services)\n  .sort((a, b) => b[1] - a[1])\n  .slice(0, 8);\n\n\n// =====================================================\n// Recent Leads\n// =====================================================\n\nconst recentLeads = leads.slice(-10).reverse();\n\n\n// =====================================================\n// HTML\n// =====================================================\n\nconst html = `<!DOCTYPE html>\n<html lang=\"en\">\n\n<head>\n\n<meta charset=\"UTF-8\">\n\n<meta name=\"viewport\"\ncontent=\"width=device-width, initial-scale=1.0\">\n\n<title>Nexora AI — Dubai Outreach Intelligence</title>\n\n<script src=\"https://cdn.jsdelivr.net/npm/chart.js\"></script>\n\n<style>\n\n* {\n  box-sizing: border-box;\n  margin: 0;\n  padding: 0;\n}\n\nbody {\n\n  font-family:\n  Inter,\n  -apple-system,\n  BlinkMacSystemFont,\n  \"Segoe UI\",\n  sans-serif;\n\n  background:\n  radial-gradient(\n    circle at top right,\n    rgba(80, 70, 229, 0.16),\n    transparent 30%\n  ),\n  #07090f;\n\n  color: #f5f7fb;\n\n  min-height: 100vh;\n\n}\n\n\n/* =====================================================\n   Layout\n===================================================== */\n\n.app {\n\n  display: flex;\n\n  min-height: 100vh;\n\n}\n\n\n.sidebar {\n\n  width: 250px;\n\n  background:\n  rgba(11, 14, 23, 0.92);\n\n  border-right:\n  1px solid rgba(255,255,255,0.07);\n\n  padding: 28px 18px;\n\n  position: fixed;\n\n  left: 0;\n  top: 0;\n  bottom: 0;\n\n}\n\n\n.logo {\n\n  display: flex;\n\n  align-items: center;\n\n  gap: 12px;\n\n  margin-bottom: 40px;\n\n}\n\n\n.logo-icon {\n\n  width: 40px;\n  height: 40px;\n\n  border-radius: 12px;\n\n  display: flex;\n\n  align-items: center;\n  justify-content: center;\n\n  background:\n  linear-gradient(\n    135deg,\n    #7c5cff,\n    #3b82f6\n  );\n\n  font-weight: 800;\n\n}\n\n\n.logo-text {\n\n  font-size: 17px;\n\n  font-weight: 750;\n\n}\n\n\n.logo-sub {\n\n  font-size: 10px;\n\n  color: #7f8799;\n\n  margin-top: 2px;\n\n}\n\n\n.nav {\n\n  display: flex;\n\n  flex-direction: column;\n\n  gap: 8px;\n\n}\n\n\n.nav-item {\n\n  padding: 12px 14px;\n\n  border-radius: 10px;\n\n  color: #8e96a8;\n\n  font-size: 13px;\n\n}\n\n\n.nav-item.active {\n\n  background:\n  rgba(124,92,255,0.14);\n\n  color: #ffffff;\n\n}\n\n\n.main {\n\n  margin-left: 250px;\n\n  width: calc(100% - 250px);\n\n  padding: 30px;\n\n}\n\n\n/* =====================================================\n   Header\n===================================================== */\n\n.header {\n\n  display: flex;\n\n  justify-content: space-between;\n\n  align-items: center;\n\n  margin-bottom: 30px;\n\n}\n\n\n.title {\n\n  font-size: 28px;\n\n  font-weight: 800;\n\n  letter-spacing: -0.5px;\n\n}\n\n\n.subtitle {\n\n  color: #858da0;\n\n  font-size: 13px;\n\n  margin-top: 7px;\n\n}\n\n\n.status {\n\n  display: flex;\n\n  align-items: center;\n\n  gap: 8px;\n\n  padding: 9px 13px;\n\n  border-radius: 20px;\n\n  background:\n  rgba(34,197,94,0.08);\n\n  border:\n  1px solid rgba(34,197,94,0.18);\n\n  color: #7ee2a0;\n\n  font-size: 12px;\n\n}\n\n\n.status-dot {\n\n  width: 7px;\n  height: 7px;\n\n  border-radius: 50%;\n\n  background: #34d399;\n\n  box-shadow:\n  0 0 12px #34d399;\n\n}\n\n\n/* =====================================================\n   KPI Cards\n===================================================== */\n\n.kpi-grid {\n\n  display: grid;\n\n  grid-template-columns:\n  repeat(5, 1fr);\n\n  gap: 15px;\n\n  margin-bottom: 20px;\n\n}\n\n\n.card {\n\n  background:\n  linear-gradient(\n    145deg,\n    rgba(19,23,35,0.94),\n    rgba(11,14,23,0.94)\n  );\n\n  border:\n  1px solid rgba(255,255,255,0.07);\n\n  border-radius: 16px;\n\n  padding: 20px;\n\n  box-shadow:\n  0 10px 35px rgba(0,0,0,0.18);\n\n}\n\n\n.kpi-label {\n\n  color: #7f8799;\n\n  font-size: 11px;\n\n  text-transform: uppercase;\n\n  letter-spacing: .7px;\n\n}\n\n\n.kpi-value {\n\n  font-size: 27px;\n\n  font-weight: 800;\n\n  margin-top: 12px;\n\n}\n\n\n.kpi-small {\n\n  margin-top: 8px;\n\n  font-size: 11px;\n\n  color: #687184;\n\n}\n\n\n/* =====================================================\n   Grid\n===================================================== */\n\n.grid-2 {\n\n  display: grid;\n\n  grid-template-columns:\n  1.4fr 1fr;\n\n  gap: 18px;\n\n  margin-bottom: 18px;\n\n}\n\n\n.grid-3 {\n\n  display: grid;\n\n  grid-template-columns:\n  repeat(3, 1fr);\n\n  gap: 18px;\n\n  margin-bottom: 18px;\n\n}\n\n\n.card-title {\n\n  font-size: 14px;\n\n  font-weight: 700;\n\n  margin-bottom: 4px;\n\n}\n\n\n.card-subtitle {\n\n  font-size: 11px;\n\n  color: #6f7788;\n\n  margin-bottom: 18px;\n\n}\n\n\n.chart-box {\n\n  height: 270px;\n\n}\n\n\n/* =====================================================\n   Pipeline\n===================================================== */\n\n.pipeline {\n\n  display: flex;\n\n  gap: 20px;\n\n  align-items: center;\n\n  margin-top: 18px;\n\n}\n\n\n.pipeline-value {\n\n  font-size: 23px;\n\n  font-weight: 800;\n\n}\n\n\n.pipeline-label {\n\n  color: #7d8597;\n\n  font-size: 11px;\n\n  margin-top: 4px;\n\n}\n\n\n/* =====================================================\n   Tables\n===================================================== */\n\n.table-wrap {\n\n  overflow-x: auto;\n\n}\n\n\ntable {\n\n  width: 100%;\n\n  border-collapse: collapse;\n\n}\n\n\nth {\n\n  text-align: left;\n\n  color: #70798c;\n\n  font-size: 10px;\n\n  text-transform: uppercase;\n\n  letter-spacing: .6px;\n\n  padding: 12px;\n\n  border-bottom:\n  1px solid rgba(255,255,255,0.06);\n\n}\n\n\ntd {\n\n  padding: 13px 12px;\n\n  font-size: 12px;\n\n  color: #cbd1dc;\n\n  border-bottom:\n  1px solid rgba(255,255,255,0.04);\n\n}\n\n\n.badge {\n\n  display: inline-block;\n\n  padding: 5px 8px;\n\n  border-radius: 7px;\n\n  background:\n  rgba(124,92,255,0.12);\n\n  color: #b7a9ff;\n\n  font-size: 10px;\n\n}\n\n\n.badge-green {\n\n  background:\n  rgba(34,197,94,0.10);\n\n  color: #7ee2a0;\n\n}\n\n\n/* =====================================================\n   Responsive\n===================================================== */\n\n@media(max-width: 1100px) {\n\n  .kpi-grid {\n\n    grid-template-columns:\n    repeat(3, 1fr);\n\n  }\n\n  .grid-2 {\n\n    grid-template-columns: 1fr;\n\n  }\n\n}\n\n\n@media(max-width: 750px) {\n\n  .sidebar {\n\n    display: none;\n\n  }\n\n  .main {\n\n    margin-left: 0;\n\n    width: 100%;\n\n    padding: 18px;\n\n  }\n\n  .kpi-grid {\n\n    grid-template-columns:\n    repeat(2, 1fr);\n\n  }\n\n  .grid-3 {\n\n    grid-template-columns: 1fr;\n\n  }\n\n  .header {\n\n    align-items: flex-start;\n\n    gap: 15px;\n\n    flex-direction: column;\n\n  }\n\n}\n\n\n</style>\n\n</head>\n\n\n<body>\n\n\n<div class=\"app\">\n\n\n<!-- ===================================================\n     SIDEBAR\n=================================================== -->\n\n<aside class=\"sidebar\">\n\n  <div class=\"logo\">\n\n    <div class=\"logo-icon\">\n      N\n    </div>\n\n    <div>\n\n      <div class=\"logo-text\">\n        Nexora AI\n      </div>\n\n      <div class=\"logo-sub\">\n        BUSINESS OS\n      </div>\n\n    </div>\n\n  </div>\n\n\n  <div class=\"nav\">\n\n    <div class=\"nav-item active\">\n      Overview\n    </div>\n\n    <div class=\"nav-item\">\n      Lead Intelligence\n    </div>\n\n    <div class=\"nav-item\">\n      Opportunities\n    </div>\n\n    <div class=\"nav-item\">\n      Outreach\n    </div>\n\n    <div class=\"nav-item\">\n      CRM\n    </div>\n\n    <div class=\"nav-item\">\n      Analytics\n    </div>\n\n  </div>\n\n</aside>\n\n\n<!-- ===================================================\n     MAIN\n=================================================== -->\n\n<main class=\"main\">\n\n\n<header class=\"header\">\n\n  <div>\n\n    <div class=\"title\">\n      Dubai Outreach Intelligence\n    </div>\n\n    <div class=\"subtitle\">\n      AI-powered lead generation & business opportunity analytics\n    </div>\n\n  </div>\n\n\n  <div class=\"status\">\n\n    <span class=\"status-dot\"></span>\n\n    System Online\n\n  </div>\n\n</header>\n\n\n<!-- ===================================================\n     KPI CARDS\n=================================================== -->\n\n<section class=\"kpi-grid\">\n\n\n<div class=\"card\">\n\n  <div class=\"kpi-label\">\n    Total Leads\n  </div>\n\n  <div class=\"kpi-value\">\n    ${formatNumber(summary.total_leads)}\n  </div>\n\n  <div class=\"kpi-small\">\n    All discovered businesses\n  </div>\n\n</div>\n\n\n<div class=\"card\">\n\n  <div class=\"kpi-label\">\n    Today's Leads\n  </div>\n\n  <div class=\"kpi-value\">\n    ${formatNumber(summary.today_leads)}\n  </div>\n\n  <div class=\"kpi-small\">\n    New opportunities today\n  </div>\n\n</div>\n\n\n<div class=\"card\">\n\n  <div class=\"kpi-label\">\n    Qualified\n  </div>\n\n  <div class=\"kpi-value\">\n    ${formatNumber(summary.qualified_leads)}\n  </div>\n\n  <div class=\"kpi-small\">\n    Qualified opportunities\n  </div>\n\n</div>\n\n\n<div class=\"card\">\n\n  <div class=\"kpi-label\">\n    CRM Ready\n  </div>\n\n  <div class=\"kpi-value\">\n    ${formatNumber(summary.crm_ready)}\n  </div>\n\n  <div class=\"kpi-small\">\n    Ready for sales\n  </div>\n\n</div>\n\n\n<div class=\"card\">\n\n  <div class=\"kpi-label\">\n    Lead Score\n  </div>\n\n  <div class=\"kpi-value\">\n    ${formatNumber(summary.average_lead_score)}\n  </div>\n\n  <div class=\"kpi-small\">\n    Average score / 100\n  </div>\n\n</div>\n\n\n</section>\n\n\n<!-- ===================================================\n     SECOND KPI ROW\n=================================================== -->\n\n<section class=\"kpi-grid\">\n\n\n<div class=\"card\">\n\n  <div class=\"kpi-label\">\n    Outreach Ready\n  </div>\n\n  <div class=\"kpi-value\">\n    ${formatNumber(summary.outreach_ready)}\n  </div>\n\n  <div class=\"kpi-small\">\n    Contactable leads\n  </div>\n\n</div>\n\n\n<div class=\"card\">\n\n  <div class=\"kpi-label\">\n    Opportunity Score\n  </div>\n\n  <div class=\"kpi-value\">\n    ${formatNumber(summary.average_opportunity_score)}\n  </div>\n\n  <div class=\"kpi-small\">\n    Average opportunity\n  </div>\n\n</div>\n\n\n<div class=\"card\">\n\n  <div class=\"kpi-label\">\n    Conversion\n  </div>\n\n  <div class=\"kpi-value\">\n    ${formatNumber(summary.average_conversion_percent)}%\n  </div>\n\n  <div class=\"kpi-small\">\n    Estimated average\n  </div>\n\n</div>\n\n\n<div class=\"card\">\n\n  <div class=\"kpi-label\">\n    Websites\n  </div>\n\n  <div class=\"kpi-value\">\n    ${formatNumber(summary.websites_available)}\n  </div>\n\n  <div class=\"kpi-small\">\n    Websites detected\n  </div>\n\n</div>\n\n\n<div class=\"card\">\n\n  <div class=\"kpi-label\">\n    Market\n  </div>\n\n  <div class=\"kpi-value\">\n    Dubai\n  </div>\n\n  <div class=\"kpi-small\">\n    Pricing currency: AED\n  </div>\n\n</div>\n\n\n</section>\n\n\n<!-- ===================================================\n     PIPELINE\n=================================================== -->\n\n<section class=\"card\" style=\"margin-bottom:18px\">\n\n  <div class=\"card-title\">\n    Estimated Sales Pipeline\n  </div>\n\n  <div class=\"card-subtitle\">\n    Internal opportunity estimate based on detected services\n  </div>\n\n  <div class=\"pipeline\">\n\n    <div>\n\n      <div class=\"pipeline-value\">\n        ${formatAED(summary.total_pipeline_min_aed)}\n      </div>\n\n      <div class=\"pipeline-label\">\n        Minimum Pipeline\n      </div>\n\n    </div>\n\n\n    <div style=\"color:#555d6e\">\n      →\n    </div>\n\n\n    <div>\n\n      <div class=\"pipeline-value\">\n        ${formatAED(summary.total_pipeline_max_aed)}\n      </div>\n\n      <div class=\"pipeline-label\">\n        Maximum Pipeline\n      </div>\n\n    </div>\n\n  </div>\n\n</section>\n\n\n<!-- ===================================================\n     CHARTS\n=================================================== -->\n\n<section class=\"grid-2\">\n\n\n<div class=\"card\">\n\n  <div class=\"card-title\">\n    Leads by Area\n  </div>\n\n  <div class=\"card-subtitle\">\n    Dubai market distribution\n  </div>\n\n  <div class=\"chart-box\">\n\n    <canvas id=\"areaChart\"></canvas>\n\n  </div>\n\n</div>\n\n\n<div class=\"card\">\n\n  <div class=\"card-title\">\n    Lead Quality\n  </div>\n\n  <div class=\"card-subtitle\">\n    Grade distribution\n  </div>\n\n  <div class=\"chart-box\">\n\n    <canvas id=\"gradeChart\"></canvas>\n\n  </div>\n\n</div>\n\n\n</section>\n\n\n<section class=\"grid-2\">\n\n\n<div class=\"card\">\n\n  <div class=\"card-title\">\n    Industries\n  </div>\n\n  <div class=\"card-subtitle\">\n    Target industry performance\n  </div>\n\n  <div class=\"chart-box\">\n\n    <canvas id=\"industryChart\"></canvas>\n\n  </div>\n\n</div>\n\n\n<div class=\"card\">\n\n  <div class=\"card-title\">\n    Lead Priority\n  </div>\n\n  <div class=\"card-subtitle\">\n    Sales priority distribution\n  </div>\n\n  <div class=\"chart-box\">\n\n    <canvas id=\"priorityChart\"></canvas>\n\n  </div>\n\n</div>\n\n\n</section>\n\n\n<section class=\"grid-3\">\n\n\n<div class=\"card\">\n\n  <div class=\"card-title\">\n    Recommended Services\n  </div>\n\n  <div class=\"card-subtitle\">\n    Most common opportunities\n  </div>\n\n  <div class=\"chart-box\">\n\n    <canvas id=\"serviceChart\"></canvas>\n\n  </div>\n\n</div>\n\n\n<div class=\"card\">\n\n  <div class=\"card-title\">\n    Contact Channels\n  </div>\n\n  <div class=\"chart-box\">\n\n    <canvas id=\"contactChart\"></canvas>\n\n  </div>\n\n</div>\n\n\n<div class=\"card\">\n\n  <div class=\"card-title\">\n    Website Opportunity\n  </div>\n\n  <div class=\"chart-box\">\n\n    <canvas id=\"websiteChart\"></canvas>\n\n  </div>\n\n</div>\n\n\n</section>\n\n\n<!-- ===================================================\n     RECENT LEADS\n=================================================== -->\n\n<section class=\"card\">\n\n  <div class=\"card-title\">\n    Recent Lead Intelligence\n  </div>\n\n  <div class=\"card-subtitle\">\n    Latest businesses processed by Nexora AI\n  </div>\n\n\n  <div class=\"table-wrap\">\n\n  <table>\n\n    <thead>\n\n      <tr>\n\n        <th>Business</th>\n\n        <th>Area</th>\n\n        <th>Industry</th>\n\n        <th>Score</th>\n\n        <th>Grade</th>\n\n        <th>Priority</th>\n\n        <th>CRM</th>\n\n      </tr>\n\n    </thead>\n\n\n    <tbody>\n\n    ${recentLeads.map(lead => {\n\n      const business =\n        lead[\"Business Name\"] ||\n        lead.business_name ||\n        \"Unknown\";\n\n      const area =\n        lead[\"Area\"] ||\n        lead.area ||\n        lead.target_area ||\n        \"—\";\n\n      const industry =\n        lead[\"Industry\"] ||\n        lead.industry ||\n        lead.target_industry ||\n        \"—\";\n\n      const score =\n        lead[\"Lead Score\"] ||\n        lead.lead_score ||\n        0;\n\n      const grade =\n        lead[\"Lead Grade\"] ||\n        lead.lead_grade ||\n        \"D\";\n\n      const priority =\n        lead[\"Final Lead Priority\"] ||\n        lead.final_lead_priority ||\n        \"Low\";\n\n      const crm =\n        lead[\"CRM Ready\"] ||\n        lead.crm_ready;\n\n      return `\n\n      <tr>\n\n        <td>\n          ${String(business).replace(/</g,\"&lt;\")}\n        </td>\n\n        <td>\n          ${String(area).replace(/</g,\"&lt;\")}\n        </td>\n\n        <td>\n          ${String(industry).replace(/</g,\"&lt;\")}\n        </td>\n\n        <td>\n          <strong>${score}</strong>\n        </td>\n\n        <td>\n          <span class=\"badge\">\n            ${grade}\n          </span>\n        </td>\n\n        <td>\n          <span class=\"badge\">\n            ${priority}\n          </span>\n        </td>\n\n        <td>\n\n          ${\n            crm === true ||\n            String(crm).toLowerCase() === \"true\"\n\n            ? `<span class=\"badge badge-green\">\n                Ready\n              </span>`\n\n            : `<span class=\"badge\">\n                Review\n              </span>`\n          }\n\n        </td>\n\n      </tr>\n\n      `;\n\n    }).join(\"\")}\n\n    </tbody>\n\n  </table>\n\n  </div>\n\n</section>\n\n\n</main>\n\n</div>\n\n\n<!-- ===================================================\n     DATA + CHARTS\n=================================================== -->\n\n<script>\n\nconst dashboardData =\n${safeJSON(dashboardData)};\n\n\nconst chartDefaults = {\n\n  responsive: true,\n\n  maintainAspectRatio: false,\n\n  plugins: {\n\n    legend: {\n\n      labels: {\n\n        color: \"#9ca3b5\",\n\n        font: {\n          size: 11\n        }\n\n      }\n\n    }\n\n  },\n\n  scales: {\n\n    x: {\n\n      ticks: {\n        color: \"#727b8e\"\n      },\n\n      grid: {\n        color: \"rgba(255,255,255,0.04)\"\n      }\n\n    },\n\n    y: {\n\n      ticks: {\n        color: \"#727b8e\"\n      },\n\n      grid: {\n        color: \"rgba(255,255,255,0.04)\"\n      }\n\n    }\n\n  }\n\n};\n\n\n// =====================================================\n// Area Chart\n// =====================================================\n\nnew Chart(\n\n  document.getElementById(\"areaChart\"),\n\n  {\n\n    type: \"bar\",\n\n    data: {\n\n      labels:\n        ${safeJSON(areaEntries.map(x => x[0]))},\n\n      datasets: [{\n\n        label: \"Leads\",\n\n        data:\n          ${safeJSON(areaEntries.map(x => x[1]))},\n\n        borderRadius: 7\n\n      }]\n\n    },\n\n    options: chartDefaults\n\n  }\n\n);\n\n\n// =====================================================\n// Grade Chart\n// =====================================================\n\nnew Chart(\n\n  document.getElementById(\"gradeChart\"),\n\n  {\n\n    type: \"doughnut\",\n\n    data: {\n\n      labels:\n        [\"A+\", \"A\", \"B\", \"C\", \"D\"],\n\n      datasets: [{\n\n        data: [\n\n          ${grades[\"A+\"] || 0},\n\n          ${grades[\"A\"] || 0},\n\n          ${grades[\"B\"] || 0},\n\n          ${grades[\"C\"] || 0},\n\n          ${grades[\"D\"] || 0}\n\n        ],\n\n        borderWidth: 0\n\n      }]\n\n    },\n\n    options: {\n\n      responsive: true,\n\n      maintainAspectRatio: false,\n\n      plugins: {\n\n        legend: {\n\n          position: \"bottom\",\n\n          labels: {\n            color: \"#9ca3b5\"\n          }\n\n        }\n\n      }\n\n    }\n\n  }\n\n);\n\n\n// =====================================================\n// Industry Chart\n// =====================================================\n\nnew Chart(\n\n  document.getElementById(\"industryChart\"),\n\n  {\n\n    type: \"bar\",\n\n    data: {\n\n      labels:\n        ${safeJSON(industryEntries.map(x => x[0]))},\n\n      datasets: [{\n\n        label: \"Leads\",\n\n        data:\n          ${safeJSON(industryEntries.map(x => x[1]))},\n\n        borderRadius: 7\n\n      }]\n\n    },\n\n    options: chartDefaults\n\n  }\n\n);\n\n\n// =====================================================\n// Priority Chart\n// =====================================================\n\nnew Chart(\n\n  document.getElementById(\"priorityChart\"),\n\n  {\n\n    type: \"doughnut\",\n\n    data: {\n\n      labels:\n        ${safeJSON(Object.keys(priorities))},\n\n      datasets: [{\n\n        data:\n          ${safeJSON(Object.values(priorities))},\n\n        borderWidth: 0\n\n      }]\n\n    },\n\n    options: {\n\n      responsive: true,\n\n      maintainAspectRatio: false,\n\n      plugins: {\n\n        legend: {\n\n          position: \"bottom\",\n\n          labels: {\n            color: \"#9ca3b5\"\n          }\n\n        }\n\n      }\n\n    }\n\n  }\n\n);\n\n\n// =====================================================\n// Service Chart\n// =====================================================\n\nnew Chart(\n\n  document.getElementById(\"serviceChart\"),\n\n  {\n\n    type: \"bar\",\n\n    data: {\n\n      labels:\n        ${safeJSON(serviceEntries.map(x => x[0]))},\n\n      datasets: [{\n\n        label: \"Opportunities\",\n\n        data:\n          ${safeJSON(serviceEntries.map(x => x[1]))},\n\n        borderRadius: 7\n\n      }]\n\n    },\n\n    options: chartDefaults\n\n  }\n\n);\n\n\n// =====================================================\n// Contact Chart\n// =====================================================\n\nconst contactData =\ndashboardData.analytics.contact_channels || {};\n\n\nnew Chart(\n\n  document.getElementById(\"contactChart\"),\n\n  {\n\n    type: \"doughnut\",\n\n    data: {\n\n      labels:\n        Object.keys(contactData),\n\n      datasets: [{\n\n        data:\n          Object.values(contactData),\n\n        borderWidth: 0\n\n      }]\n\n    },\n\n    options: {\n\n      responsive: true,\n\n      maintainAspectRatio: false,\n\n      plugins: {\n\n        legend: {\n\n          position: \"bottom\",\n\n          labels: {\n            color: \"#9ca3b5\"\n          }\n\n        }\n\n      }\n\n    }\n\n  }\n\n);\n\n\n// =====================================================\n// Website Chart\n// =====================================================\n\nnew Chart(\n\n  document.getElementById(\"websiteChart\"),\n\n  {\n\n    type: \"doughnut\",\n\n    data: {\n\n      labels: [\n        \"Website Available\",\n        \"Website Missing\"\n      ],\n\n      datasets: [{\n\n        data: [\n\n          ${summary.websites_available || 0},\n\n          ${summary.websites_missing || 0}\n\n        ],\n\n        borderWidth: 0\n\n      }]\n\n    },\n\n    options: {\n\n      responsive: true,\n\n      maintainAspectRatio: false,\n\n      plugins: {\n\n        legend: {\n\n          position: \"bottom\",\n\n          labels: {\n            color: \"#9ca3b5\"\n          }\n\n        }\n\n      }\n\n    }\n\n  }\n\n);\n\n</script>\n\n\n</body>\n\n</html>`;\n\n\n// =====================================================\n// Final Output\n// =====================================================\n\nreturn {\n\n  json: {\n\n    dashboard_status: \"built\",\n\n    dashboard_version: \"4.0-Dubai\",\n\n    market: \"Dubai\",\n\n    html: html,\n\n    generated_at:\n      new Date().toISOString()\n\n  }\n\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        848,
+        624
+      ],
+      "id": "8bcf9817-3e99-4b20-a49a-6e2cc6c7e44a",
+      "name": "Build Premium Dashboard"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Company Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Company Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Company Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Company Configuration": {
+      "main": [
+        [
+          {
+            "node": "Market Selector",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Founder Status": {
+      "main": [
+        [
+          {
+            "node": "Environment Loader",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Environment Loader": {
+      "main": [
+        [
+          {
+            "node": "Workflow Selector",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Workflow Selector": {
+      "main": [
+        [
+          {
+            "node": "Permission Checker",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Permission Checker": {
+      "main": [
+        [
+          {
+            "node": "Workflow Router",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Blocked Execution",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Blocked Execution": {
+      "main": [
+        [
+          {
+            "node": "Execution Logger",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Workflow Router": {
+      "main": [
+        [
+          {
+            "node": "Campaign Planner",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [],
+        [
+          {
+            "node": "Start Reply Intelligence Engine",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Campaign Planner": {
+      "main": [
+        [
+          {
+            "node": "Industry Rotation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Industry Rotation": {
+      "main": [
+        [
+          {
+            "node": "Area Rotation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Area Rotation": {
+      "main": [
+        [
+          {
+            "node": "Google Places API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Places API": {
+      "main": [
+        [
+          {
+            "node": "Business Discovery",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Business Discovery": {
+      "main": [
+        [
+          {
+            "node": "Website Available",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Website Available": {
+      "main": [
+        [
+          {
+            "node": "Normalize Website URL",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Website Opportunity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No Website Opportunity": {
+      "main": [
+        [
+          {
+            "node": "Opportunity Detection",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Website Research": {
+      "main": [
+        [
+          {
+            "node": "Website Feature Detection",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Website Feature Detection": {
+      "main": [
+        [
+          {
+            "node": "Opportunity Detection",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Opportunity Detection": {
+      "main": [
+        [
+          {
+            "node": "Public Contact Discovery",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Public Contact Discovery": {
+      "main": [
+        [
+          {
+            "node": "Lead Qualification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead Qualification": {
+      "main": [
+        [
+          {
+            "node": "Lead Scoring",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead Scoring": {
+      "main": [
+        [
+          {
+            "node": "Save CRM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save CRM": {
+      "main": [
+        [
+          {
+            "node": "Process Outreach Leads One by One",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Website URL": {
+      "main": [
+        [
+          {
+            "node": "Valid Website URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid Website URL": {
+      "main": [
+        [
+          {
+            "node": "Website Research",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process Outreach Leads One by One": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Start Outreach Engine",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start Outreach Engine": {
+      "main": [
+        [
+          {
+            "node": "Rate Limit Delay",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analytics Dashboard API": {
+      "main": [
+        [
+          {
+            "node": "Get Outreach Analytics Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Market Selector": {
+      "main": [
+        [
+          {
+            "node": "Founder Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Outreach Analytics Data": {
+      "main": [
+        [
+          {
+            "node": "Prepare Dashboard Analytics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Dashboard Analytics": {
+      "main": [
+        [
+          {
+            "node": "Build Premium Dashboard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Premium Dashboard": {
+      "main": [
+        [
+          {
+            "node": "Prepare Dashboard Analytics1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "08f64aaa-c8d7-4bea-bf71-658000a2019d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "bda9963a36936fc6d87592fd2a4cb747c4c5a1bebb2bf6661378b154143b8da3"
+  },
+  "nodeGroups": [],
+  "id": "hwtEHX3WR57s7U1r",
+  "tags": []
+}
